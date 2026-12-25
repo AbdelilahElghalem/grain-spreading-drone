@@ -1,0 +1,65 @@
+{
+ "title": "Beam: flexion, torsion",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "right_beam",
+ "inputs": [
+  "3 * (10 kg + hopper.mass + filler_neck.mass + filler_cap.mass + radar_housing.mass + terrain_radar.mass + obstacle_radar.mass + cap_magnet.mass + cap_switch.mass + switch_bracket.mass) / 2",
+  "3 * (metering_housing.mass + spinner_motor.mass + roller_motor.mass) / 2",
+  "hopper.y"
+ ],
+ "partMaterial": "6061-T6",
+ "madeFor": {
+  "loads": "source=dd826up2166136261;axis=z;parts=0hvs2,1,0 0toz7,1,0 1qdeo,1,0 20r8m,2,1 2f8ca,4,0 2rzd2,1,0 30bfr,4,2 34kmh,54,4 3fbeu,1,0 3iv3f,2,0 3kyew,2,0 4f3bs,1,0 4yby5,1,0 5viir,1,0 5vn69,4,0 6hzk5,2,0 6j5l2,6,0 6qhd7,2,0 71r3y,1,0 80ry3,1,0 9ak9p,1,0 9itdn,1,0 9m1te,1,0 9mx2v,1,0 9srln,1,0 9tmi3,1,0 afv6m,1,1 bp3z0,1,0 bsb7l,4,0 bvcx6,1,0 crbal,1,0 ct8fd,1,0 cu0nj,2,0 czyni,109,10 d9r71,1,0 drtcu,1,0 e36qo,1,0 efapi,1,0 eqp1a,1,0 fggr0,4,0 fkmr9,4,0 fm0r3,1,0 gag5h,2,0 gm88d,1,0 gr36f,4,0 gw9y6,1,0 h5hia,1,0 h67bn,1,0 i4q5e,1,0 i5l0j,1,0 igrrv,1,0 imddz,1,0 jcxzl,36,0 ji0lv,24,0 l0csy,1,0 lnj4q,6,0 m1nj0,12,0 mhdl0,1,0 nfb5u,1,0 ngeg6,2,0 ni82d,6,0 nm6ha,2,0 o0fpb,2,0 o0yut,8,2 o6zs6,2,0 okr81,1,0 rcu1b,1,0 rvaqr,2,0 rvv90,2,0 s6878,1,0 stak5,1,0 sw7f6,1,0 tosdz,6,0 uopez,1,0 v7tyo,2,0 v9nmo,1,0 vl0gx,1,0 vo8ee,1,0 wkb8u,1,0 wp9aa,1,0 xd7il,2,0 xh8nq,1,0 yepa9,1,0 yp4ks,2,0 yrty5,4,0 zfcsb,1,0;20r8m:contact=115,172,115,172 -160,160,-58,52 -74,-51,-74,-56;30bfr:contact=115,172,168,168,172,172 -160,160,-117,63,-63,117 -74,-51,-74,-74,-51,-51;34kmh:contact=115,172,151.9,151.9,151.9,151.9,161.1,161.1,161.1,161.1 -160,160,-139,-79,71,131,-131,-71,79,139 -74,-51,-66,-66,-66,-66,-61,-61,-61,-61;afv6m:contact=115,172,115,162 -160,160,-160,160 -74,-51,-74,-51;czyni:contact=115,172,121.2,142.5,150.4,172 -160,160,-139.8,-4.7,3.7,139.8 -74,-51,-74,-66.2,-56.2,-51;o0yut:contact=115,172,118.7,118.7,131.3,131.3 -160,160,-120,95,-95,120 -74,-51,-51,-51,-51,-51;czyni:material=304 stainless;o0yut:material=6061-T6;afv6m:material=ASA;3 * (10 kg + hopper.mass + filler_neck.mass + filler_cap.mass + radar_housing.mass + terrain_radar.mass + obstacle_radar.mass + cap_magnet.mass + cap_switch.mass + switch_bracket.mass) / 2 @ hopper.mass:g1:2100.361 filler_neck.mass:g1:116.1838 filler_cap.mass:g1:141.3381 radar_housing.mass:g1:179.573 terrain_radar.mass:g1:95 obstacle_radar.mass:g1:77 cap_magnet.mass:g1:2.482507 cap_switch.mass:g1:2.506083 switch_bracket.mass:g1:10.31654 @ 3*(10000+hopper.mass+filler_neck.mass+filler_cap.mass+radar_housing.mass+terrain_radar.mass+obstacle_radar.mass+cap_magnet.mass+cap_switch.mass+switch_bracket.mass)/2=19087.14;3 * (metering_housing.mass + spinner_motor.mass + roller_motor.mass) / 2 @ metering_housing.mass:g1:652.1901 spinner_motor.mass:g1:783 roller_motor.mass:g1:205 @ 3*(metering_housing.mass+spinner_motor.mass+roller_motor.mass)/2=2460.285;hopper.y @ hopper.y:mm1:80.4988 @ hopper.y=80.4988;nfb5u:layout=9360,0,-2,-141,-250.3,57,320,23;9m1te:layout=19200,0,0,-145,-203.5,57,320,23;vo8ee:layout=5990,0,2.5,-202.3,-203,57,320,23;i5l0j:layout=615,0,-70.3,327.6,56.5,57,320,23;d9r71:layout=544,0,-62.2,322.6,56.5,57,320,23;vl0gx:layout=1070,0,-83,330.2,50.8,57,320,23;20r8m:layout=58900,117.3,0,-3,-184.5,57,320,23;afv6m:layout=170000,0,0,93.3,-134.5,57,320,23;bvcx6:layout=21800,0,0,300,45,57,320,23;0toz7:layout=15700,0,0,300,53.3,57,320,23;gm88d:layout=18500,0,0,17,-341.5,57,320,23;h5hia:layout=2800,0,75,0,-337,57,320,23;9itdn:layout=4250,0,0,71,-323.5,57,320,23;30bfr:layout=11800,214.4,0,0,-53.3,57,320,23;making=iyvxux;weighed=n2nnl5,qhhciq 17b1hud,1npjn1y h54hd7,qhhciq rd0ro4,qhhciq 3zg8ke,qhhciq l2u24e,qhhciq ag1kkf,qhhciq 1eqi93x,qhhciq 1sier14,qhhciq tazuxy,qhhciq e12wkr,qhhciq 1q4182m,qhhciq;#=ki9dxd",
+  "touches": "0=1;0:czyni=0.64;0:o0yut=1;0:afv6m=1;1=1;1:czyni=0.65;1:o0yut=1;1:afv6m=1;2=0.89;2:20r8m=0.36;2:afv6m=0.8;3=0.68;3:20r8m=0.32;3:30bfr=0.37",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=dd826up2166136261;axis=z;solid=3115647590;strength=3673184331;up=[0,0,1];asked=3818706881;seconds=2",
+  "edges": "1369y5g=x 118~131.5 115~172 near min0:122.75 max0:127.25,y -120~-95 -160~160 middle max0:-112.75 min1:-102.25|load_holes hole [0,0,-1] from [122.75,-117.25,-54] to [127.25,-112.75,-51] 0t7z-lbb2-209-l49j-vdke-@78d1|load_holes hole [0,0,-1] from [122.75,-102.25,-54] to [127.25,-97.75,-51] 0t7z-nbtd-209-eqgk-vdke-@kkja;17lpn2y=x 118~131.5 115~172 near min0:122.75 max0:127.25,y 95~120 -160~160 middle max0:102.25 min1:112.75|load_holes hole [0,0,-1] from [122.75,97.75,-54] to [127.25,102.25,-51] 0t7z-bkrc-209-td7x-l49j-@x44w|load_holes hole [0,0,-1] from [122.75,112.75,-54] to [127.25,117.25,-51] 0t7z-u0wb-209-vdke-l49j-@md5j;1nvm4f1=x 152~152 149.5~167 near min:149.5 max:167,y 111~111 -160~160 near min0:132.25 max1:77.75,z -71~-71 -71~-71 near min:-71 min:-71|bolt_holes hole [0,0,-1] from [153.75,132.25,-74] to [159.25,137.75,-71] 0t7z-u0wb-171-nn3g-u0xl-@zjyx|bolt_holes hole [0,0,-1] from [153.75,72.25,-74] to [159.25,77.75,-71] 0t7z-bkrc-171-ycdj-u0xl-@r2ay"
+ },
+ "partBox": [
+  [115,-160,-74],
+  [172,160,-51]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Fixed support: front cell",
+   "faces": [
+    "beam flat [0,0,1] from [115,-160,-51] to [172,160,-51] 0t7z-bt4j-100-v6rg-@plyc"
+   ],
+   "between": {
+    "x": ["118 mm","131.5 mm"],
+    "y": ["-120 mm","-95 mm"]
+   }
+  },
+  {
+   "name": "Fixed support: rear cell",
+   "faces": [
+    "beam flat [0,0,1] from [115,-160,-51] to [172,160,-51] 0t7z-bt4j-100-v6rg-@plyc"
+   ],
+   "between": {
+    "x": ["118 mm","131.5 mm"],
+    "y": ["95 mm","120 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Bending force: full tank",
+   "faces": [
+    "beam flat [0,0,1] from [149.5,-160,-71] to [167,160,-71] 0t7z-s0yb-98-kp0s-@g4k2"
+   ],
+   "through": ["152 mm","111 mm","-71 mm"],
+   "force": [0,0,"-192 N"]
+  },
+  {
+   "name": "Twisting load: roller unit",
+   "faces": [
+    "beam flat [1,0,0] from [172,-160,-74] to [172,160,-51] 0t7z-lpm3-100-@v1p7"
+   ],
+   "force": [0,0,"-55 N"]
+  }
+ ]
+}

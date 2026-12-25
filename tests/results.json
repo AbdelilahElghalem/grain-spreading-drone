@@ -1,0 +1,49 @@
+{
+ "note": "Calculated on 2026-12-25, not measured. Strength results are estimated passes; the target safety factor is 2.",
+ "strength": [
+  {
+   "part": "Arm",
+   "load": "15 kg of motor lift, full throttle",
+   "safety_factor": 2.25,
+   "bends_mm": 9.16,
+   "limit_mm": 20
+  },
+  {
+   "part": "Support beam",
+   "load": "full tank, 3 g landing",
+   "safety_factor": 3.94,
+   "bends_mm": 0.27,
+   "limit_mm": 2
+  },
+  {
+   "part": "Grain tank",
+   "load": "10 kg heaped at the back, 3 g landing",
+   "safety_factor": 4.76,
+   "bends_mm": 2.41,
+   "limit_mm": 5
+  }
+ ],
+ "air_resistance": [
+  {
+   "speed_m_s": 5,
+   "drag_N": 10.3,
+   "lean_deg": 1.5,
+   "battery_kW": 4.03
+  },
+  {
+   "speed_m_s": 10,
+   "drag_N": 33.4,
+   "lean_deg": 5.0,
+   "battery_kW": 3.54
+  }
+ ],
+ "wind_gust_5_plus_5_m_s": {
+  "full_mm": 258,
+  "full_worst_case_mm": 425.3,
+  "empty_mm": 327.1
+ },
+ "suggested_wind_limit_m_s": {
+  "steady": 6,
+  "gusts": 9
+ }
+}

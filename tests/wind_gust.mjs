@@ -1,0 +1,10 @@
+// How far a sudden gust pushes the drone, with a simple autopilot model. Run: node tests/wind_gust.mjs   (needs Node)
+// Not a flight test. C holds the air resistance: low, best estimate and high. Weights are rounded to 39 kg full and 29 kg empty.
+const g=9.81,rho=1.225;const C={low:[.315,0],mid:[.42,.002],high:[.525,.008]};
+const drag=(va,m,[F,c])=>{const s=Math.sign(va),a=Math.abs(va);return s*(.5*rho*F*a*a+c*m*g*a)};
+// steady: lean, lift, current (as lift^1.5; ignores the easier air when moving, so a bit high)
+console.log('STEADY full 39.0 kg');for(const V of [4,6,8,10,12,15,18,20]){console.log(V+' m/s',Object.entries(C).map(([k,c])=>{const D=drag(V,39,c),t=Math.atan2(D,39*g),L=1/Math.cos(t);return `${k} ${D.toFixed(0)}N ${(t*57.3).toFixed(1)}deg lift x${L.toFixed(2)}`}).join(' | '))}
+export function sim(m,W0,G,c,o={}){const {Kp=1,Kv=2,Ki=1,wn=5,z=.8,max=30,T=10,up=.4,hold=3,dt=.002}=o;let y=0,v=0,D0=drag(W0,m,c),th=Math.atan2(D0,m*g),q=0,I=D0/m/Kv*Kv,t=0;const out=[];let pk=0,ml=th;
+ for(let i=0;t<T;i++,t+=dt){const s=t<1?0:t<1+up?(t-1)/up:t<1+up+hold?1:t<1+2*up+hold?1-(t-1-up-hold)/up:0;const w=W0+G*s;const vt=-Kp*y;const e=vt-v;let a=Kv*e-I;const lim=g*Math.tan(max/57.3);const ac=Math.max(-lim,Math.min(lim,a));if(a===ac)I-=Ki*Kv*0.5*e*dt;const tc=Math.atan(-ac/g);q+=(wn*wn*(tc-th)-2*z*wn*q)*dt;th+=q*dt;const acc=(drag(w-v,m,c)-m*g*Math.tan(th))/m;v+=acc*dt;y+=v*dt;pk=Math.max(pk,Math.abs(y));ml=Math.max(ml,th);if(i%50===0)out.push([t,y,th*57.3])}return{pk,ml:ml*57.3,out}}
+if(process.argv[2]!=='q'){console.log('GUST drift m / max lean');for(const [W0,G] of [[3,3],[5,3],[5,5],[8,5],[8,8],[10,8]])for(const m of [39,29])console.log(`wind ${W0}+${G} m=${m}`,Object.entries(C).map(([k,c])=>{const r=sim(m,W0,G,c);return `${k} ${(r.pk*100).toFixed(0)}cm ${r.ml.toFixed(0)}deg`}).join(' | '));
+console.log('slower autopilot (wn 3)',[39,29].map(m=>{const r=sim(m,5,5,C.mid,{wn:3});return (r.pk*100).toFixed(0)+'cm '+r.ml.toFixed(0)+'deg'}).join(' / '));console.log('softer Kv 1',(sim(39,5,5,C.mid,{Kv:1}).pk*100).toFixed(0)+'cm');}

@@ -1,0 +1,62 @@
+{
+ "title": "Arm: flexion",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "20 mm",
+ "body": "arm_tubes[0]",
+ "inputs": [
+  "arm_tubes.length",
+  "arm_tubes.od",
+  "arm_tubes.wall"
+ ],
+ "partMaterial": "Carbon fiber",
+ "madeFor": {
+  "loads": "source=dd826up2166136261;axis=z;parts=0hvs2,1,0 0toz7,1,0 1qdeo,1,0 20r8m,2,0 2f8ca,4,0 2rzd2,1,0 30bfr,4,0 34kmh,54,0 3fbeu,1,0 3iv3f,2,0 3kyew,2,0 4f3bs,2,0 4yby5,1,1 5viir,1,0 5vn69,4,0 6hzk5,2,0 6j5l2,6,0 6qhd7,2,0 71r3y,1,0 80ry3,1,0 9ak9p,1,0 9itdn,1,0 9m1te,1,0 9mx2v,1,0 9srln,1,0 9tmi3,1,0 afv6m,1,1 bp3z0,1,0 bsb7l,4,0 bvcx6,1,0 crbal,1,0 ct8fd,1,0 cu0nj,2,0 czyni,109,0 d9r71,1,0 drtcu,1,0 e36qo,1,0 efapi,1,0 eqp1a,1,0 fggr0,4,0 fkmr9,4,2 fm0r3,1,0 gag5h,2,0 gm88d,1,0 gr36f,4,0 gw9y6,1,0 h5hia,1,0 h67bn,1,0 i4q5e,1,0 i5l0j,1,0 igrrv,1,0 imddz,1,0 jcxzl,36,4 ji0lv,24,4 l0csy,1,0 lnj4q,6,0 m1nj0,12,0 mhdl0,1,0 nfb5u,1,0 ngeg6,2,2 ni82d,6,1 nm6ha,2,0 o0fpb,2,0 o0yut,8,0 o6zs6,2,0 okr81,1,0 rcu1b,1,0 rvaqr,2,0 rvv90,2,0 s6878,1,0 stak5,1,0 sw7f6,1,0 tosdz,5,0 uopez,1,0 v7tyo,2,0 v9nmo,1,0 vl0gx,1,0 vo8ee,1,0 wkb8u,1,0 wp9aa,1,0 xd7il,2,0 xh8nq,1,0 yepa9,1,0 yp4ks,2,0 yrty5,4,0 zfcsb,1,0;4yby5:contact=0,1050,0,0 -19.7,20,-19.7,20 -19.9,19.9,-19.9,-12;afv6m:contact=0,1050,0,77 -19.7,20,-19.7,20 -19.9,19.9,-19.9,19.9;fkmr9:contact=0,1050,47,47,67,67 -19.7,20,-19.7,20,-19.7,20 -19.9,19.9,17,17,19.9,19.9;jcxzl:contact=0,1050,20.8,20.8,130.8,130.8,29.3,29.3,139.3,139.3 -19.7,20,-19.7,-19.7,20,20,-19.7,-19.7,20,20 -19.9,19.9,-19.9,-19.9,-19.9,-19.9,19.9,19.9,19.9,19.9;ji0lv:contact=0,1050,5,5,115,115,45,45,155,155 -19.7,20,-19.7,-19.7,-19.7,-19.7,20,20,20,20 -19.9,19.9,-19.9,-19.9,0.5,0.5,-0.5,-0.5,19.9,19.9;ngeg6:contact=0,1050,0,0,188,188 -19.7,20,-19.7,-19.7,20,20 -19.9,19.9,-19.9,19.9,-19.9,19.9;ni82d:contact=0,1050,937,1050 -19.7,20,-19.7,20 -19.9,19.9,-19.9,19.9;ngeg6:material=Carbon fiber;ji0lv:material=6061-T6;afv6m:material=ASA;arm_tubes.length @ arm_tubes.length:mm1:1050 @ arm_tubes.length=1050;arm_tubes.od @ arm_tubes.od:mm1:40 @ arm_tubes.od=40;arm_tubes.wall @ arm_tubes.wall:mm1:2.5 @ arm_tubes.wall=2.5;tosdz:layout=0,82.6,-102,0,0,1050,39.7,39.8;ni82d:layout=84800,1090,-85,0,1.5,1050,39.7,39.8;#=34bqp0",
+  "touches": "0=1;0:ngeg6=0.3;0:ji0lv=1;0:afv6m=1;1=1;1:ngeg6=0.3;1:ji0lv=1;2=1;2:ni82d=1",
+  "strength": "formed=layup;settings=1o5yncp;layers=;figures=1402784151;yield=300",
+  "answer": "source=dd826up2166136261;axis=z;solid=1345184607;strength=3174810481;up=[0,0,1];asked=3938321576;seconds=4",
+  "edges": "1ib0giy=x 5~45 0~1050 near min:0 max:1050;ld5id2=x 115~155 0~1050 near min:0 max:1050;daansp=x 1015~1015 1050~1050 near min:1050 min:1050,y 0~0 -20~20 median min0:-18.5 max:20,z 0~0 -20~20 median min0:-18.5 max:20|tube_body hole [1,0,0] from [0,-17.5,-17.5] to [1050,17.5,17.5] 0t7z-lpm3-314-@1m8n"
+ },
+ "partBox": [
+  [0,-20,-20],
+  [1050,20,20]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "vibration and clamp marks",
+   "strength": 0.5
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Fixed support: inner clamp",
+   "faces": [
+    "tube_body convex [1,0,0] from [0,-20,-20] to [1050,20,20] 0t7z-lpm3-314-@l3om"
+   ],
+   "between": {
+    "x": ["5 mm","45 mm"]
+   }
+  },
+  {
+   "name": "Fixed support: outer clamp",
+   "faces": [
+    "tube_body convex [1,0,0] from [0,-20,-20] to [1050,20,20] 0t7z-lpm3-314-@l3om"
+   ],
+   "between": {
+    "x": ["115 mm","155 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Bending force: motor lift",
+   "faces": [
+    "tube_body flat [1,0,0] from [1050,-20,-20] to [1050,20,20] 0t7z-lpm3-18-@u9fn"
+   ],
+   "through": ["1015 mm",0,0],
+   "force": [0,0,"147.15859 N"]
+  }
+ ]
+}
