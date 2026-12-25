@@ -9,7 +9,7 @@ A farm drone with six motors that spreads 10 kg of wheat and corrects its own fl
 
 The public page is one `index.html`. Everything is inside the file, so it also runs offline: download it and open it.
 
-![The drone with its main parts](images/drone-labels.webp)
+![The drone from four sides](images/four-sides.webp)
 
 ## What the animation shows
 
@@ -18,8 +18,6 @@ The public page is one `index.html`. Everything is inside the file, so it also r
 3. **Test run:** loading, take-off, spreading, self-correction, a hill, a tree, the empty tank and the flight home, with a live screen of all sensors
 
 Drag to look around, click the progress bars to jump, and press space to pause.
-
-![The drone spreads wheat behind it](images/spreading-wheat.jpg)
 
 ## The design
 
@@ -62,13 +60,6 @@ Drag to look around, click the progress bars to jump, and press space to pause.
 | Gust of 5 m/s on top of a 5 m/s wind | pushed back 26 cm when full, about 33 cm when empty |
 | Suggested wind limit | 6 m/s, with gusts up to 9 m/s |
 
-## Guides
-
-- [Mechanical guide](docs/mechanical-guide.pdf): how the machine works, parts and screws
-- [Electrical guide](docs/electrical-guide.pdf): power, signals, wires and pins
-- [Strength and aerodynamics guide](docs/strength-and-aerodynamics-guide.pdf): finite elements, air resistance and wind
-- [Questions, choices and changes](docs/questions-choices-and-changes.pdf): why the drone looks the way it does, and what went wrong on the way
-
 ## Good to know
 
 This is a concept. Nothing has been built or flown, and there is no software for the drone yet. The readings on the drone screen are scripted, not measured.
@@ -104,7 +95,6 @@ node tools/measure_front_area.mjs    # front area of each group of parts
 | `src/js/20-app.js` | 3D view, the three parts, drone screen, result panels and controls |
 | `src/data/geometry.json` | packed 3D parts of the drone and the wind results |
 | `cad/` | the complete drone as a STEP file, for SolidWorks, Fusion and other CAD programs, and its design source |
-| `docs/` | the four guides |
 | `images/` | pictures of the drone and the results |
 | `specs/` | parts list, wiring list and electrical calculations |
 | `tests/` | the checks above, the strength test definitions and the results |
