@@ -1,0 +1,17 @@
+partdown 3
+part "Flight battery" {
+  material "ABS"
+  color "#4a5056"
+  mass 5850 g
+  bought
+  designation "Tattu TAFFAS22K1225X, 12S 22 Ah 25C, 44.4 V, AS150U-F"
+  param length = 235 mm in 180..260 mm "Length"
+  param width = 172 mm in 120..180 mm "Width"
+  param height = 116 mm in 80..140 mm "Height"
+  sketch plan on xy { outline = rect(length, width, corner: 12 mm) }
+  pack = extrude(plan, height)
+  // Hand recess for lifting it out
+  sketch grip_plan on pack.top { grip = rect(90 mm, 34 mm, corner: 6 mm) }
+  grip = cut(grip_plan, depth: 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

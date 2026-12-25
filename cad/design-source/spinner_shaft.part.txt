@@ -1,0 +1,15 @@
+partdown 3
+part "Disc motor shaft" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+  // Comes with the disc motor
+  designation ""
+  sketch round_plan on xy(21.9 mm) { round_part = circle(d: 8 mm) }
+  round_part = extrude(round_plan, 10.1 mm)
+  sketch flat_plan on xy(10 mm) { flat_part = circle(d: 8 mm) & rect(8 mm, 7 mm, center: [0, -0.5 mm]) }
+  flat_part = extrude(flat_plan, 12 mm)
+  // why: a small dimple drilled in the flat. The set screw's tip sits in it, so the disc can't slide off
+  dimple = cut(along: [[0, 2 mm, 16 mm], [0, 6 mm, 16 mm]], d: 2.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

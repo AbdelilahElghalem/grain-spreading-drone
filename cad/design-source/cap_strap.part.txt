@@ -1,0 +1,16 @@
+partdown 3
+part "Cap strap" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#3a3f44"
+  made by injection_mold
+  or made by print
+  // rough: drawn as it hangs with the cap on. The strap bends when the cap comes off
+  // Ring that snaps into the cap's smooth band, so the cap can still turn
+  sketch ring_plan on xy(10 mm) { ring = circle(d: 124 mm) - circle(d: 117.5 mm) }
+  ring = extrude(ring_plan, 3 mm)
+  // Loop beside the tower gives enough length to lift the cap off and let it hang
+  sketch strap_view on xz { band = stroke([[-61 mm, 11.5 mm], [-119 mm, 11.5 mm], [-119 mm, -58 mm], [-112.5 mm, -58 mm], [-112.5 mm, 5 mm], [-80 mm, 5 mm]], width: 2 mm) }
+  strap = extrude(strap_view, 12 mm, both: true)
+  screw_hole = hole(place(origin: [-88 mm, 0, 6 mm], z: [0, 0, 1], x: [1, 0, 0]), at: [0, 0], d: 4.4 mm, depth: 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Set screw" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#5c6369"
+  bought
+  designation "M4 x {length:mm} set screw, 45H: ISO 4028 dog point for the 8 mm, ISO 4029 cup point for the 6 mm"
+  param length = 8 mm in 4..12 mm "Length"
+  param tip = 1.5 mm in 0.2..2 mm "Length of the narrow tip"
+  sketch plan on xy { body = circle(d: 4 mm) }
+  body = extrude(plan, length - tip, down: true)
+  sketch tip_plan on xy(-1 mm) { point = circle(d: 2.5 mm) }
+  point = extrude(tip_plan, length - 1 mm, down: true)
+  sketch key_plan on xy { key = ngon(6, across: 2 mm) }
+  key = cut(key_plan, depth: 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

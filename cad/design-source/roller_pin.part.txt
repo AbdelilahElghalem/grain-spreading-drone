@@ -1,0 +1,10 @@
+partdown 3
+part "Roller axle pin" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+  designation "ISO 2338 - 8 m6 x 24 - A1"
+  sketch plan on xy { pin = circle(d: 8 mm) }
+  pin = extrude(plan, 24 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

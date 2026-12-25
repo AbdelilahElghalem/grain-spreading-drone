@@ -1,0 +1,28 @@
+partdown 3
+part "Tank support beam" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by machine
+  or made by "extrusion" then saw then drill
+  param hand: ratio = 1 in -1..1 "Right side 1, left side -1"
+  param lip = 3 mm in 2..5 mm "Lip under the tank rim"
+  let s = hand
+  // Hanger strip under the load cells, web beside the tank, and lip that the tank is bolted to
+  sketch section on xz {
+    hanger = polygon([[115 mm * s, -51 mm], [172 mm * s, -51 mm], [172 mm * s, -54 mm], [115 mm * s, -54 mm]])
+    web = polygon([[167 mm * s, -51 mm], [172 mm * s, -51 mm], [172 mm * s, -71 mm - lip], [167 mm * s, -71 mm - lip]])
+    lip_bar = polygon([[149.5 mm * s, -71 mm], [172 mm * s, -71 mm], [172 mm * s, -71 mm - lip], [149.5 mm * s, -71 mm - lip]])
+    profile = hanger + web + lip_bar
+  }
+  beam = extrude(section, 320 mm, both: true)
+  // Load cell screws
+  sketch load_plan on xy(-51 mm) { load_holes = repeat(circle(d: 4.5 mm), at: [[125 mm * s, 100 mm], [125 mm * s, 115 mm], [125 mm * s, -100 mm], [125 mm * s, -115 mm]]) }
+  load_holes = cut(load_plan, depth: 4 mm)
+  // Tank bolts
+  sketch bolt_plan on xy(-71 mm) { bolt_holes = repeat(circle(d: 5.5 mm), at: [[156.5 mm * s, -135 mm], [156.5 mm * s, -75 mm], [156.5 mm * s, 75 mm], [156.5 mm * s, 135 mm]]) }
+  bolt_holes = cut(bolt_plan, depth: 5 mm)
+  // Tapped holes for the side panel
+  sketch side_plan on yz { side_holes = circle(d: 4 mm, center: [-45 mm, -67 mm]) + circle(d: 4 mm, center: [40 mm, -67 mm]) }
+  side_holes = cut(side_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

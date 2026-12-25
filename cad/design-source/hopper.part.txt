@@ -1,0 +1,69 @@
+partdown 3
+part "Grain tank" {
+  material "ASA" (density: 1070 kg/m3, modulus: 2.2 GPa, yield: 40 MPa)
+  color "#e6ecdf"
+  made by thermoform then glue then drill
+  or made by injection_mold
+  param width = 292 mm in 270..296 mm "Width"
+  param reach = 352 mm in 348..356 mm "Reach to the rear"
+  param front = 160 mm in 160..165 mm "Reach to the closed front"
+  param tower = 30 mm in 28..40 mm "Height of the filling tower"
+  param wall = 3.5 mm in 2..4 mm "Wall"
+  // The rear floor slopes straight to the outlet at 35 degrees, so wheat slides and none is trapped
+  let join_z = -177 mm
+  let join_y = 42 mm + (reach - 42 mm) * (281 mm + join_z) / (281 mm - 66 mm)
+  sketch top_outline on xy(-66 mm) { outline = rect(width, 2 * reach, corner: 25 mm) }
+  sketch shoulder on xy(join_z) { outline = rect(width, 2 * join_y, corner: 25 mm) }
+  trough = loft([top_outline, shoulder])
+  sketch shoulder_low on xy(join_z) { outline = rect(width, 2 * join_y, corner: 25 mm) }
+  sketch neck on xy(-281 mm) { outline = rect(84 mm, 84 mm, corner: 20 mm) }
+  funnel = loft([shoulder_low, neck])
+  sketch spout_plan on xy(-281 mm) { spout = rect(84 mm, 84 mm, corner: 20 mm) }
+  spout = extrude(spout_plan, 18 mm, down: true)
+  // Roof just under the hub plate, so the grain runs as far forward as it can
+  sketch roof_plan on xy(-66 mm) { roof = rect(220 mm, reach + 170 mm, center: [0, reach / 2 - 85 mm]) }
+  roof = extrude(roof_plan, 27 mm)
+  // why: grain heaps at 25 degrees or more, so a tall tower at the filling end pushes the heap up to the roof
+  sketch tower_plan on xy(-66 mm) { tower_box = rect(220 mm, 104 mm, center: [0, reach - 52 mm], corner: [14 mm, 14 mm, 14 mm, 14 mm]) }
+  tower_box = extrude(tower_plan, 66 mm + tower)
+  // Closed front. Grain filled from the rear can't reach further
+  front_end = cut(above: xz(front))
+  front_round = fillet(edges(front_end, vertical), 10 mm)
+  hollow = shell(open: spout.end, wall: wall, inside: round)
+  // Opening under the filler neck
+  sketch filler_plan on xy(tower) { filler = circle(d: 96.4 mm, center: [0, reach - 52 mm]) }
+  filler = cut(filler_plan, depth: 4 mm)
+  sketch insert_plan on xy(tower) { insert_holes = repeat(circle(d: 4 mm), at: [[74 mm, reach - 95 mm], [88 mm, reach - 95 mm], [-88 mm, reach - 52 mm]]) }
+  insert_holes = cut(insert_plan, depth: 8 mm)
+  // Rim that is bolted to the two support beams and carries the full tank
+  sketch rim_right_plan on xy(-66 mm) { rim = rect(19 mm, 320 mm, center: [152.5 mm, 0]) }
+  rim_right = extrude(rim_right_plan, 5 mm, down: true)
+  sketch rim_left_plan on xy(-66 mm) { rim = rect(19 mm, 320 mm, center: [-152.5 mm, 0]) }
+  rim_left = extrude(rim_left_plan, 5 mm, down: true)
+  // Strengthens the root of the rim, where the load turns the corner
+  rim_root = fillet(edges(rim_right.bottom + rim_left.bottom, trough.sides, concave), 3 mm)
+  sketch bolt_plan on xy(-66 mm) { bolt_holes = repeat(circle(d: 5.5 mm), at: [[156.5 mm, -135 mm], [156.5 mm, -75 mm], [156.5 mm, 75 mm], [156.5 mm, 135 mm], [-156.5 mm, -135 mm], [-156.5 mm, -75 mm], [-156.5 mm, 75 mm], [-156.5 mm, 135 mm]]) }
+  bolt_holes = cut(bolt_plan, depth: 5 mm)
+  // Foot that presses on the foam seal
+  sketch foot_plan on xy(-294 mm) { foot = rect(114 mm, 105 mm, center: [0, -4.5 mm], corner: 8 mm) - rect(77 mm, 77 mm, corner: 16.5 mm) }
+  foot = extrude(foot_plan, 5 mm, down: true)
+  // Ribs under the rear slope, where most of the grain rests, keep it from bulging
+  param rib_deep = 14 mm in 8..18 mm "Rib depth"
+  let lean = atan((281 mm - 66 mm) / (reach - 42 mm))
+  let under = formula(y, d, w, is: [y + d * sin(lean) + w * cos(lean), -281 mm + (y - 42 mm) * tan(lean) - d * cos(lean) + w * sin(lean)])
+  let rib = formula(y, is: polygon([under(y, -1.5 mm, -2 mm), under(y, rib_deep, -1.5 mm), under(y, rib_deep, 1.5 mm), under(y, -1.5 mm, 2 mm)]))
+  sketch rib_view on yz { ribs = rib(205 mm) + rib(260 mm) }
+  ribs = extrude(rib_view, 232 mm, both: true)
+  sketch low_rib_view on yz { low_rib = rib(150 mm) }
+  low_rib = extrude(low_rib_view, 176 mm, both: true)
+  // Two posts and two hooks on the closed front hold the radar housing
+  sketch post_plan on xy(-253 mm) { radar_posts = circle(d: 9 mm, center: [64 mm, -141 mm]) + circle(d: 9 mm, center: [-64 mm, -153 mm]) }
+  radar_posts = extrude(post_plan, to: funnel.near([0, -120 mm, -226.9 mm]))
+  sketch post_tap_plan on xy(-240 mm) { post_taps = circle(d: 4 mm, center: [64 mm, -141 mm]) + circle(d: 4 mm, center: [-64 mm, -153 mm]) }
+  post_taps = cut(post_tap_plan, depth: 14 mm)
+  sketch hook_view on yz(34 mm) { hook = polygon([[-158 mm, -137 mm], [-160 mm, -137 mm], [-165.5 mm, -141 mm], [-165.5 mm, -149.6 mm], [-163.2 mm, -149.6 mm], [-163.2 mm, -143.5 mm], [-158 mm, -143.5 mm]]) }
+  hook_right = extrude(hook_view, 26 mm, both: true)
+  hook_left = mirror(hook_right, across: yz)
+  frame filler_seat = place(origin: [0, reach - 52 mm, tower], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

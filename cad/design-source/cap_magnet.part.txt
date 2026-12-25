@@ -1,0 +1,17 @@
+partdown 3
+part "Cap magnet" {
+  material "PA12"
+  color "#2a2d30"
+  bought
+  designation "Littelfuse 57145-000, magnet"
+  // Overall size from the shop page: 28.57 x 19.05 x 6.35 mm
+  // rough: the step and the screw holes are guesses
+  sketch flange_plan on xy { flange = rect(28.57 mm, 19.05 mm, corner: 1.5 mm) }
+  flange = extrude(flange_plan, 2.5 mm)
+  sketch body_plan on xy { body = rect(28.57 mm, 10.5 mm, center: [0, 4.275 mm], corner: 1.5 mm) }
+  body = extrude(body_plan, 6.35 mm)
+  screw_holes = hole(flange.end.near([0, -5 mm, 2.5 mm]), at: [[9.5 mm, -5 mm], [-9.5 mm, -5 mm]], d: 3.4 mm)
+  // Same shape as the switch, without wires
+  frame screw_seats = axis(screw_holes, at: flange.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

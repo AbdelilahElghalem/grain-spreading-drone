@@ -1,0 +1,15 @@
+partdown 3
+part "Main fuse cover" {
+  material "Polycarbonate" (density: 1200 kg/m3)
+  color "#b9d3dc"
+  bought
+  designation "Part of Littelfuse 02980900Z"
+  // rough: a clip-on cover. Its real shape was not available
+  sketch box_plan on xy { box = rect(73 mm, 32 mm, corner: 4 mm) }
+  box = extrude(box_plan, 23 mm)
+  hollow = shell(open: box.start, wall: 1.5 mm)
+  // The thick wires come out at both ends
+  sketch wire_plan on yz { wires = rect(18 mm, 14 mm, center: [0, 5 mm]) }
+  wires = cut(wire_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,42 @@
+partdown 3
+part "Power tray" {
+  material "PA12"
+  color "#e9ebec"
+  made by print(process: "SLS")
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  param floor_t = 3 mm in 2.5..4 mm "Floor thickness"
+  // Wedge that fits between two arms. It hangs from the upper plate, above the screw heads of the lower one, so it can drop and slide out
+  sketch plan on xy { outline = polygon([[46 mm, 131 mm], [64 mm, 165 mm], [64 mm, 238 mm], [-64 mm, 238 mm], [-64 mm, 165 mm], [-46 mm, 131 mm]], corner: 3 mm) - circle(d: 16 mm, center: [55 mm, 170 mm]) - circle(d: 16 mm, center: [-55 mm, 170 mm]) }
+  floor = extrude(plan, floor_t)
+  // Three posts for the screws that come through the upper plate
+  sketch post_plan on xy { posts = circle(d: 10 mm, center: [56 mm, 232 mm]) + circle(d: 10 mm, center: [-56 mm, 232 mm]) + circle(d: 10 mm, center: [0, 150 mm]) }
+  posts = extrude(post_plan, 41 mm)
+  post_feet = fillet(edges(posts.sides, floor.end, concave), 1.5 mm)
+  sketch post_tap_plan on xy(41 mm) { post_taps = circle(d: 4 mm, center: [56 mm, 232 mm]) + circle(d: 4 mm, center: [-56 mm, 232 mm]) + circle(d: 4 mm, center: [0, 150 mm]) }
+  post_taps = cut(post_tap_plan, depth: 14 mm)
+  // Raised pads for the main fuse, the two supplies, and rings for the capacitors
+  sketch fuse_pad_plan on xy(floor_t) { fuse_pads = rect(14 mm, 30 mm, center: [41 mm, 214 mm], corner: 2 mm) + rect(14 mm, 30 mm, center: [-41 mm, 214 mm], corner: 2 mm) }
+  fuse_pads = extrude(fuse_pad_plan, 5 mm)
+  sketch pillar_plan on xy(floor_t) { pillars = repeat(circle(d: 5 mm), at: [[-17.3 mm, 150.57 mm], [-42.7 mm, 150.57 mm], [-17.3 mm, 189.43 mm], [-42.7 mm, 189.43 mm], [20.2 mm, 140.2 mm], [41.2 mm, 140.2 mm], [20.2 mm, 161.2 mm]]) }
+  pillars = extrude(pillar_plan, 5 mm)
+  sketch ring_plan on xy(floor_t) { rings = repeat(circle(d: 14 mm) - circle(d: 10.4 mm), at: [[0, 168 mm], [0, 184 mm]]) }
+  rings = extrude(ring_plan, 8 mm)
+  sketch fuse_tap_plan on xy(8 mm) { fuse_taps = circle(d: 6 mm, center: [42 mm, 214 mm]) + circle(d: 6 mm, center: [-42 mm, 214 mm]) }
+  fuse_taps = cut(fuse_tap_plan, depth: 7.4 mm)
+  sketch pillar_tap_plan on xy(8 mm) { pillar_taps = repeat(circle(d: 2 mm), at: [[-17.3 mm, 150.57 mm], [-42.7 mm, 150.57 mm], [-17.3 mm, 189.43 mm], [-42.7 mm, 189.43 mm], [20.2 mm, 140.2 mm], [41.2 mm, 140.2 mm], [20.2 mm, 161.2 mm]]) }
+  pillar_taps = cut(pillar_tap_plan, depth: 6 mm)
+  // Air reaches the supplies from below
+  sketch vent_plan on xy(floor_t) { vents = repeat(slot(from: [-30 mm, 156 mm], to: [-30 mm, 184 mm], width: 4 mm), at: [[-7 mm, 0], [0, 0], [7 mm, 0]]) }
+  vents = cut(vent_plan, depth: 4 mm)
+  // Seats of the parts on this tray
+  frame main_fuse_holder_seat = place(origin: [0 mm, 214 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame main_fuse_seat = place(origin: [0 mm, 214 mm, 17 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame main_fuse_cover_seat = place(origin: [0 mm, 214 mm, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame electronics_fuse_seat = place(origin: [36 mm, 181 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spreader_fuse_seat = place(origin: [20 mm, 181 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_24v_seat = place(origin: [-30 mm, 170 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_5v_seat = place(origin: [30.7 mm, 150.7 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_capacitor_0_seat = place(origin: [0 mm, 168 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_capacitor_1_seat = place(origin: [0 mm, 184 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Roller bearing" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+  designation "SKF W 628/8-2RS1, 8 x 16 x 5 mm, stainless"
+  sketch plan on xy { ring = circle(d: 16 mm) - circle(d: 8 mm) }
+  ring = extrude(plan, 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

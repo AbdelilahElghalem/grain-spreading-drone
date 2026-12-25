@@ -1,0 +1,22 @@
+partdown 3
+part "Carrier board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#24523d"
+  made by "circuit board maker"
+  // Holds the spreader computer and its small boards in sockets, so no loose wires can shake off
+  sketch plan on xy { board = rect(88 mm, 88 mm, center: [0, 182 mm], corner: 3 mm) }
+  board = extrude(plan, 1.6 mm)
+  screw_holes = hole(board.end, at: [[40 mm, 142 mm], [-40 mm, 142 mm], [40 mm, 222 mm], [-40 mm, 222 mm]], d: 3.3 mm)
+  frame screw_seats = axis(screw_holes, at: board.end)
+  // USB socket of the computer points outward, so it can be programmed without taking the tray out
+  frame computer_spot = place(origin: [0, 206.5 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame shifter_a_spot = place(origin: [0, 180.5 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame shifter_b_spot = place(origin: [0, 165.5 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame amplifier_0_spot = place(origin: [24.5 mm, 208 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame amplifier_1_spot = place(origin: [24.5 mm, 176 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame amplifier_2_spot = place(origin: [-24.5 mm, 208 mm, 1.6 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame amplifier_3_spot = place(origin: [-24.5 mm, 176 mm, 1.6 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame driver_spot = place(origin: [-18 mm, 148.8 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame converter_spot = place(origin: [18 mm, 148.8 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

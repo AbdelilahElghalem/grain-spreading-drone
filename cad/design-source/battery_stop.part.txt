@@ -1,0 +1,13 @@
+partdown 3
+part "Battery end stop" {
+  material "6061-T6"
+  color "#e8702a"
+  made by laser then bend then coat
+  or made by machine
+  param tall = 60 mm in 40..80 mm "Height"
+  // why: comes off by hand with two thumb screws, so the battery slides out on this side only
+  sketch side_view on xz { angle_bar = polygon([[118.5 mm, 0], [154 mm, 0], [154 mm, 3 mm], [121.5 mm, 3 mm], [121.5 mm, tall], [118.5 mm, tall]]) }
+  angle_bar = extrude(side_view, 84 mm, both: true)
+  screw_holes = hole(angle_bar.top.near([140 mm, 0, 3 mm]), at: [[142 mm, 30 mm], [142 mm, -30 mm]], d: 5.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

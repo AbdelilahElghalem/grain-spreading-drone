@@ -1,0 +1,13 @@
+partdown 3
+part "Roller motor shaft" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+  // Comes with the roller motor
+  designation ""
+  sketch plan on xy { shaft = circle(d: 6 mm) & rect(6 mm, 5.4 mm, center: [0, -0.3 mm]) }
+  shaft = extrude(plan, 16 mm)
+  sketch round_plan on xy(15.9 mm) { round_part = circle(d: 6 mm) }
+  round_part = extrude(round_plan, 11 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

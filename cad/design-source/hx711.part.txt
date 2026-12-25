@@ -1,0 +1,23 @@
+partdown 3
+part "Load cell amplifier" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#b8342c"
+  mass 2 g
+  bought
+  designation "SparkFun SEN-13879, HX711"
+  // rough: the maker page gives no size, so 23 x 31 mm is a guess
+  sketch socket_plan on xy { sockets = rect(12.7 mm, 2.5 mm, center: [0 mm, 14 mm]) + rect(12.7 mm, 2.5 mm, center: [0 mm, -14 mm]) }
+  sockets = extrude(socket_plan, 5 mm)
+  color sockets.sides "#22262a"
+  sketch board_plan on xy(5 mm) { board = rect(23 mm, 31 mm, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on xy(6.6 mm) { chip = rect(4 mm, 10 mm, corner: 0.3 mm) }
+  chip = extrude(chip_plan, 1.5 mm)
+  color chip.sides "#22262a"
+  color chip.end "#22262a"
+  sketch small_plan on xy(6.6 mm) { small = rect(2 mm, 1.2 mm, center: [6 mm, 4 mm]) + rect(2 mm, 1.2 mm, center: [6 mm, -4 mm]) + rect(2 mm, 1.2 mm, center: [-6 mm, 4 mm]) + rect(2 mm, 1.2 mm, center: [-6 mm, -4 mm]) }
+  small = extrude(small_plan, 0.8 mm)
+  color small.sides "#c7a878"
+  color small.end "#c7a878"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

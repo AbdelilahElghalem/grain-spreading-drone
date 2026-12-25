@@ -1,0 +1,20 @@
+partdown 3
+part "Main fuse 250 A" {
+  material "PA12"
+  color "#e8a0b4"
+  mass 20 g
+  bought
+  designation "Littelfuse 0998250.UX-2M8, 250 A, 70 V"
+  // Outside size from the shop page: 68.6 x 19 x 10.7 mm
+  sketch blade_plan on xy { blades = rect(68.6 mm, 19 mm, corner: 6 mm) }
+  blades = extrude(blade_plan, 2 mm)
+  color blades.sides "#c9ced3"
+  color blades.end "#c9ced3"
+  sketch body_plan on xy { body = rect(29 mm, 19 mm, corner: 2 mm) }
+  body = extrude(body_plan, 8.7 mm)
+  sketch under_plan on xy { under = rect(29 mm, 19 mm, corner: 2 mm) }
+  under = extrude(under_plan, 2 mm, down: true)
+  stud_holes = hole(blades.end.near([25.4 mm, 0, 2 mm]), at: [[25.4 mm, 0], [-25.4 mm, 0]], d: 8.4 mm)
+  frame nut_seats = axis(stud_holes, at: blades.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

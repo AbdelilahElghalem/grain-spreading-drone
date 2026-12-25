@@ -1,0 +1,22 @@
+partdown 3
+part "5 V supply" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4f"
+  mass 6.5 g
+  bought
+  designation "Pololu D42V55F5, no. 5571, 5 V 6 A"
+  // Size from the maker: 25.4 x 25.4 x 9 mm, three M2 holes
+  // rough: the places of the holes and parts are placed by eye
+  sketch board_plan on xy { board = rect(25.4 mm, 25.4 mm, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch coil_plan on xy(1.6 mm) { coil = rect(10 mm, 10 mm, center: [2 mm, 0], corner: 1.5 mm) }
+  coil = extrude(coil_plan, 7.4 mm)
+  color coil.sides "#3b4046"
+  color coil.end "#3b4046"
+  sketch chip_plan on xy(1.6 mm) { chips = rect(5 mm, 5 mm, center: [-7 mm, 0]) + rect(3 mm, 2 mm, center: [9.5 mm, 9 mm]) }
+  chips = extrude(chip_plan, 1.2 mm)
+  color chips.end "#22262a"
+  screw_holes = hole(board.end.near([0, -11 mm, 1.6 mm]), at: [[-10.5 mm, -10.5 mm], [10.5 mm, -10.5 mm], [-10.5 mm, 10.5 mm]], d: 2.2 mm)
+  frame screw_seats = axis(screw_holes, at: board.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

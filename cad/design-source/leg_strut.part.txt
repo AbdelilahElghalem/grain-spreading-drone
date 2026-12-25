@@ -1,0 +1,16 @@
+partdown 3
+part "Leg tube" {
+  material "Carbon fiber" (density: 1600 kg/m3)
+  color "#24272a"
+  made by layup then saw
+  or made by "pultrusion" then saw
+  designation "Easy Composites CFT-RWM-25-22, cut to {length:mm}"
+  param length = 472.94 mm in 300..600 mm "Length"
+  sketch ring_plan on xy { ring = circle(d: 25 mm) - circle(d: 22 mm) }
+  tube_body = extrude(ring_plan, length, down: true)
+  // Drilled for the bolts at the bracket and at the tee
+  top_bolt_hole = cut(along: [[0, -20 mm, -26 mm], [0, 20 mm, -26 mm]], d: 5.5 mm)
+  low_bolt_hole = cut(along: [[-20 mm, 0, 17 mm - length], [20 mm, 0, 17 mm - length]], d: 5.5 mm)
+  frame low_end = place(origin: [0, 0, -length], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

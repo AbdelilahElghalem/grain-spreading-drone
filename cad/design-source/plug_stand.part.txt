@@ -1,0 +1,27 @@
+partdown 3
+part "Plug stand" {
+  material "PA12"
+  color "#e8702a"
+  made by print(process: "SLS")
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  param tall = 40 mm in 36..50 mm "Height"
+  // Holds the fixed halves of both big plugs upright, so one hand can pull a plug straight up
+  sketch foot_plan on xy { foot = rect(142 mm, 27 mm, center: [0, 187 mm], corner: 6 mm) - rect(30 mm, 14 mm, center: [34 mm, 187 mm], corner: 3 mm) - rect(30 mm, 14 mm, center: [-34 mm, 187 mm], corner: 3 mm) }
+  foot = extrude(foot_plan, 4 mm)
+  // Sleeves around the plugs. Below them the thick wires have room to bend
+  sketch sleeve_plan on xy(18 mm) { sleeves = repeat(rect(51 mm, 27 mm, corner: 4 mm) - rect(44.6 mm, 20.6 mm, corner: 2 mm), at: [[34 mm, 187 mm], [-34 mm, 187 mm]]) }
+  sleeves = extrude(sleeve_plan, tall - 18 mm)
+  sketch ledge_plan on xy(18 mm) { ledges = repeat(rect(51 mm, 27 mm, corner: 4 mm) - rect(38 mm, 16 mm, corner: 2 mm), at: [[34 mm, 187 mm], [-34 mm, 187 mm]]) }
+  ledges = extrude(ledge_plan, 2 mm)
+  sketch leg_plan on xy(3 mm) { legs = repeat(rect(3.2 mm, 27 mm), at: [[57.9 mm, 187 mm], [10.1 mm, 187 mm], [-10.1 mm, 187 mm], [-57.9 mm, 187 mm]]) }
+  legs = extrude(leg_plan, 16 mm)
+  // Two walls join the sleeves, so the stand doesn't bend when a plug is pulled
+  // why: no screw in the middle, because its nut would stop the power tray from sliding out
+  sketch web_plan on xy(3 mm) { webs = rect(19 mm, 3 mm, center: [0, 199 mm]) + rect(19 mm, 3 mm, center: [0, 175 mm]) }
+  webs = extrude(web_plan, tall - 3 mm)
+  screw_holes = hole(foot.end.near([65 mm, 187 mm, 4 mm]), at: [[65 mm, 187 mm], [-65 mm, 187 mm]], d: 5.5 mm)
+  frame screw_seats = axis(screw_holes, at: foot.end)
+  frame arming_seat = place(origin: [-34 mm, 187 mm, 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame battery_seat = place(origin: [34 mm, 187 mm, 20 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

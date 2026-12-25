@@ -1,0 +1,12 @@
+partdown 3
+part "Power board pads" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#d8b03c"
+  mass 1 g
+  bought
+  // Comes with the power board: gold pads where the battery and motor wires are soldered
+  designation ""
+  sketch pad_plan on xy(4.6 mm) { pads = repeat(rect(6.5 mm, 5.4 mm), at: row(from: [-28.2 mm, -188 mm], to: [-28.2 mm, -148 mm], count: 6)) + repeat(rect(6.5 mm, 5.4 mm), at: row(from: [28.2 mm, -188 mm], to: [28.2 mm, -148 mm], count: 6)) + rect(17 mm, 11 mm, center: [-10.5 mm, -192.5 mm]) + rect(17 mm, 11 mm, center: [10.5 mm, -192.5 mm]) }
+  pads = extrude(pad_plan, 0.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

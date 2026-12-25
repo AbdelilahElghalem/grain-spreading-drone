@@ -1,0 +1,52 @@
+partdown 3
+part "GNSS antenna mast" {
+  material "ABS"
+  color "#f4f5f6"
+  mass 98 g
+  bought
+  designation "Holybro DroneCAN H-RTK F9P Helical, on 10 mm mast"
+  // Case 51.1 x 35 x 22.9 mm and antenna 27.5 x 59 mm from the maker's drawing. It weighs about 58 g
+  // rough: the pole, clip and foot follow the maker's photo, but their sizes are typical
+  param height = 125 mm in 100..220 mm "Mast height"
+  let low = height - 36 mm
+  let high = low + 51.1 mm
+  // Three-legged foot, held by one M6 stud in the hub plate
+  sketch foot_plan on xy { foot = circle(d: 18 mm) + spin(rect(17 mm, 8 mm, center: [8.5 mm, 0]) + circle(d: 8 mm, center: [17 mm, 0]), count: 3) }
+  foot = extrude(foot_plan, 3 mm)
+  sketch collar_plan on foot.top { collar = circle(d: 15 mm) }
+  collar = extrude(collar_plan, 11 mm)
+  sketch pole_plan on foot.top { pole = circle(d: 10 mm) }
+  pole = extrude(pole_plan, height - 3 mm)
+  // Clip that holds the case on the pole
+  sketch clip_plan on xy(low + 14 mm) { clip = circle(d: 16 mm) + rect(22 mm, 6 mm, center: [0, -5.5 mm]) }
+  clip = extrude(clip_plan, 20 mm)
+  // The case stands upright, with its face to the front of the drone
+  sketch case_view on xz(8 mm) { case_body = rect(35 mm, 51.1 mm, center: [0, low + 25.55 mm], corner: 3.5 mm) }
+  case_body = extrude(case_view, 15.2 mm)
+  case_edges = fillet(edges(case_body.end, case_body.sides), 1.2 mm)
+  // Round shoulder under the antenna, with cooling ribs
+  sketch shelf_plan on xy(high) { shelf = circle(d: 27.4 mm, center: [0, -17.2 mm]) & rect(40 mm, 30 mm, center: [0, -31 mm]) }
+  shelf = extrude(shelf_plan, 2 mm, down: true)
+  sketch core_plan on xy(high - 2 mm) { core = circle(d: 20 mm, center: [0, -17.2 mm]) & rect(40 mm, 30 mm, center: [0, -31 mm]) }
+  core = extrude(core_plan, 12 mm, down: true)
+  sketch rib_plan on xy(high - 2 mm) { ribs = circle(d: 27 mm, center: [0, -17.2 mm]) & repeat(rect(1.8 mm, 30 mm), at: [[-9.6 mm, -31 mm], [-4.8 mm, -31 mm], [0, -31 mm], [4.8 mm, -31 mm], [9.6 mm, -31 mm]]) }
+  ribs = extrude(rib_plan, 14.6 mm, down: true)
+  // Line, status button and lights on the face
+  sketch face_view on xz(23.2 mm) { marks = rect(31 mm, 0.8 mm, center: [0, low + 14.8 mm]) + (circle(d: 5.6 mm, center: [0, low + 9.6 mm]) - circle(d: 4.4 mm, center: [0, low + 9.6 mm])) + repeat(circle(d: 1.2 mm), at: [[-10 mm, low + 8.2 mm], [-6.2 mm, low + 8.2 mm], [6.2 mm, low + 8.2 mm], [10 mm, low + 8.2 mm]]) }
+  marks = cut(face_view, depth: 0.6 mm)
+  // Cable sockets under the case and on its side
+  sketch socket_plan on xy(low + 4 mm) { sockets = rect(7 mm, 4 mm, center: [-11 mm, -16.4 mm]) + rect(7 mm, 4 mm, center: [-1.5 mm, -16.4 mm]) + rect(9 mm, 4 mm, center: [9.5 mm, -16.4 mm]) }
+  sockets = cut(socket_plan, depth: 4 mm)
+  // The helical antenna screws on top: a slightly wider cup below, then a smooth cap
+  sketch neck_plan on xy(high) { neck = circle(d: 9 mm, center: [0, -17.4 mm]) }
+  neck = extrude(neck_plan, 2 mm)
+  sketch cup_plan on xy(high + 1.5 mm) { cup = circle(d: 27.5 mm, center: [0, -17.4 mm]) }
+  cup = extrude(cup_plan, 19 mm)
+  sketch cap_plan on cup.top { cap = circle(d: 26 mm, center: [0, -17.4 mm]) }
+  cap = extrude(cap_plan, 40 mm)
+  cap_rim = fillet(edges(cap.top, cap.sides), 2 mm)
+  // M6 stud through the hub plate
+  sketch stud_plan on foot.bottom { stud = circle(d: 6 mm) }
+  stud = extrude(stud_plan, 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

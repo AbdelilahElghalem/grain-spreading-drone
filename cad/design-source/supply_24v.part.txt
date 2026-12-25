@@ -1,0 +1,26 @@
+partdown 3
+part "24 V supply" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4f"
+  mass 15 g
+  bought
+  designation "Pololu D42V110F24, no. 5684, 24 V 8 A"
+  // Size and holes from the maker: 31.8 x 43.2 x 11 mm, four M2 holes 25.4 x 38.86 mm apart
+  // rough: the parts on the board are placed by eye
+  sketch board_plan on xy { board = rect(31.8 mm, 43.2 mm, corner: 1.5 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch coil_plan on xy(1.6 mm) { coil = rect(15 mm, 15 mm, center: [0, 2 mm], corner: 2 mm) }
+  coil = extrude(coil_plan, 9.4 mm)
+  color coil.sides "#3b4046"
+  color coil.end "#3b4046"
+  sketch cap_plan on xy(1.6 mm) { caps = repeat(circle(d: 6.3 mm), at: [[-6 mm, -11.5 mm], [1.5 mm, -11.5 mm]]) }
+  caps = extrude(cap_plan, 6 mm)
+  color caps.end "#c9ced3"
+  sketch chip_plan on xy(1.6 mm) { chips = rect(5 mm, 6 mm, center: [-11.5 mm, 6 mm]) + rect(5 mm, 6 mm, center: [-11.5 mm, -3 mm]) + rect(4 mm, 4 mm, center: [11 mm, 5 mm]) }
+  chips = extrude(chip_plan, 1.2 mm)
+  color chips.end "#22262a"
+  wire_holes = hole(board.end.near([10 mm, 17.5 mm, 1.6 mm]), at: [[2.5 mm, 17.5 mm], [-2.5 mm, 17.5 mm], [2.5 mm, -18.5 mm], [-2.5 mm, -18.5 mm]], d: 2 mm)
+  screw_holes = hole(board.end.near([12.7 mm, 17.5 mm, 1.6 mm]), at: [[12.7 mm, 19.43 mm], [-12.7 mm, 19.43 mm], [12.7 mm, -19.43 mm], [-12.7 mm, -19.43 mm]], d: 2.2 mm)
+  frame screw_seats = axis(screw_holes, at: board.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

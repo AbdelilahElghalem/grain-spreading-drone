@@ -1,0 +1,17 @@
+partdown 3
+part "Landing skid" {
+  material "Carbon fiber" (density: 1600 kg/m3)
+  color "#24272a"
+  made by layup then saw
+  or made by "pultrusion" then saw
+  designation "Easy Composites CFT-RWM-25-22, cut to {length:mm}"
+  param length = 520 mm in 400..700 mm "Length"
+  sketch ring_plan on xz { ring = circle(d: 25 mm) - circle(d: 22 mm) }
+  tube_body = extrude(ring_plan, length, both: true)
+  // Drilled square to the leaning legs for the tee bolts
+  let lean = 17.3881 deg
+  bolt_hole_a = cut(along: [[-20 mm * cos(lean), 110 mm, -20 mm * sin(lean)], [20 mm * cos(lean), 110 mm, 20 mm * sin(lean)]], d: 5.5 mm)
+  bolt_hole_b = cut(along: [[-20 mm * cos(lean), -70 mm, -20 mm * sin(lean)], [20 mm * cos(lean), -70 mm, 20 mm * sin(lean)]], d: 5.5 mm)
+  frame ends = spin(place(origin: [0, length / 2, 0], z: [0, 1, 0], x: [1, 0, 0]), count: 2, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

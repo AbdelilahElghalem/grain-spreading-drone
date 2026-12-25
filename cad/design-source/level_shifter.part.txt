@@ -1,0 +1,19 @@
+partdown 3
+part "Level shifter" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#26303c"
+  mass 1 g
+  bought
+  designation "Adafruit 757, BSS138, 4 channels"
+  // rough: the maker page gives no size, so 16.5 x 13 mm is a guess
+  sketch socket_plan on xy { sockets = rect(15.2 mm, 2.5 mm, center: [0 mm, 5 mm]) + rect(15.2 mm, 2.5 mm, center: [0 mm, -5 mm]) }
+  sockets = extrude(socket_plan, 5 mm)
+  color sockets.sides "#22262a"
+  sketch board_plan on xy(5 mm) { board = rect(16.5 mm, 13 mm, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chips_plan on xy(6.6 mm) { chips = repeat(rect(2.4 mm, 1.4 mm), at: [[-5.4 mm, 0], [-1.8 mm, 0], [1.8 mm, 0], [5.4 mm, 0]]) }
+  chips = extrude(chips_plan, 1 mm)
+  color chips.sides "#4a5056"
+  color chips.end "#4a5056"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

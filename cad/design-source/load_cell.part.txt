@@ -1,0 +1,20 @@
+partdown 3
+part "Hopper load cell" {
+  material "6061-T6"
+  color "#d3b45a"
+  mass 35 g
+  bought
+  designation "HT Sensor TAL220, 30 kg"
+  // Size and holes from the maker's drawing: 80 x 12.7 x 12.7 mm, 2 x M5 at the hub end, 2 x M4 at the load end
+  // rough: the mass is that of the 10 kg version
+  sketch bar_plan on xy(-6 mm) { bar = rect(80 mm, 12.7 mm, center: [35 mm, 0]) }
+  bar = extrude(bar_plan, 12.7 mm, down: true)
+  sketch window_plan on xz { window = circle(d: 9.8 mm, center: [31.9 mm, -12.35 mm]) + circle(d: 9.8 mm, center: [38.1 mm, -12.35 mm]) }
+  window = cut(window_plan)
+  sketch hub_tap_plan on xy(-6 mm) { hub_taps = circle(d: 5 mm) + circle(d: 5 mm, center: [15 mm, 0]) }
+  hub_taps = cut(hub_tap_plan, depth: 13 mm)
+  sketch load_tap_plan on xy(-6 mm) { load_taps = circle(d: 4 mm, center: [55 mm, 0]) + circle(d: 4 mm, center: [70 mm, 0]) }
+  load_taps = cut(load_tap_plan, depth: 13 mm)
+  frame load_end = place(origin: [55 mm, 0, -18.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

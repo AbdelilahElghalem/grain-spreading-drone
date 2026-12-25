@@ -1,0 +1,32 @@
+partdown 3
+part "Battery tray" {
+  material "PA12"
+  color "#e9ebec"
+  made by print(process: "SLS")
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  // Lifts the battery over the clamp screws
+  sketch plan on xy { outline = rect(235 mm, 172 mm, corner: 12 mm) - circle(d: 100 mm) }
+  tray = extrude(plan, 10 mm)
+  let p = formula(l, a, is: [110 mm * cos(a) - l * sin(a), 110 mm * sin(a) + l * cos(a)])
+  sketch relief_plan on tray.top { reliefs = repeat(circle(d: 13 mm), at: [p(26 mm, 0 deg), p(-26 mm, 0 deg), p(26 mm, 180 deg), p(-26 mm, 180 deg), p(-26 mm, 60 deg), p(26 mm, 120 deg), p(-26 mm, 240 deg), p(26 mm, 300 deg)]) }
+  reliefs = cut(relief_plan)
+  // End stops on the left side, so the battery can't slide out that way
+  sketch stop_foot_plan on xy { stop_feet = rect(12 mm, 33 mm, center: [-118 mm, 22.5 mm]) + rect(12 mm, 33 mm, center: [-118 mm, -22.5 mm]) - circle(d: 13 mm, center: [-110 mm, 26 mm]) - circle(d: 13 mm, center: [-110 mm, -26 mm]) }
+  stop_feet = extrude(stop_foot_plan, 10 mm)
+  sketch stop_plan on xy { stops = rect(6 mm, 33 mm, center: [-121 mm, 22.5 mm]) + rect(6 mm, 33 mm, center: [-121 mm, -22.5 mm]) }
+  stops = extrude(stop_plan, 60 mm)
+  // Four screws hold the tray on the hub plate, with their heads below the battery
+  sketch tray_screw_plan on xy(10 mm) { tray_screw_holes = repeat(circle(d: 5.5 mm), at: [[95 mm, 55 mm], [-95 mm, 55 mm], [-95 mm, -55 mm], [95 mm, -55 mm]]) }
+  tray_screw_holes = cut(tray_screw_plan, depth: 10 mm)
+  sketch tray_head_plan on xy(10 mm) { tray_heads = repeat(circle(d: 10.5 mm), at: [[95 mm, 55 mm], [-95 mm, 55 mm], [-95 mm, -55 mm], [95 mm, -55 mm]]) }
+  tray_heads = cut(tray_head_plan, depth: 3.5 mm)
+  // Bridge across the opening holds the temperature probe against the battery
+  sketch bridge_plan on xy { bridge = rect(104 mm, 18 mm) }
+  bridge = extrude(bridge_plan, 10 mm)
+  sketch groove_plan on yz(32 mm) { groove = rect(6.4 mm, 8 mm, center: [0, 7 mm]) }
+  groove = cut(groove_plan, depth: 49 mm)
+  // The probe's cable drops through here
+  sketch drop_plan on xy(10 mm) { cable_drop = circle(d: 9 mm, center: [29 mm, 0]) }
+  cable_drop = cut(drop_plan, depth: 10 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

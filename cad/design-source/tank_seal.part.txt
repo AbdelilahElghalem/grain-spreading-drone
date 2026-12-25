@@ -1,0 +1,11 @@
+partdown 3
+part "Tank seal" {
+  material "EPDM foam" (density: 150 kg/m3)
+  color "#3a3f44"
+  bought
+  designation "EPDM foam sheet, self-adhesive, 2 mm, cut to 92 x 92 mm"
+  // Glued on the metering unit. The tank slides onto it
+  sketch plan on xy(-301 mm) { ring = rect(92 mm, 92 mm, corner: 6 mm) - rect(78 mm, 78 mm, corner: 17 mm) }
+  ring = extrude(plan, 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

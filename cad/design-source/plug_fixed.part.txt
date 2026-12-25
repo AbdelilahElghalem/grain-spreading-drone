@@ -1,0 +1,14 @@
+partdown 3
+part "Fixed plug half" {
+  material "PA12"
+  color "#2b2e31"
+  mass 50 g
+  bought
+  designation "Amass QS12, one half"
+  // rough: no drawing was available, so the size of this plug is a guess
+  sketch body_plan on xy { body = rect(44 mm, 20 mm, corner: 3 mm) }
+  body = extrude(body_plan, 30 mm)
+  sketch wire_plan on xy { wires = circle(d: 9 mm, center: [11 mm, 0]) + circle(d: 9 mm, center: [-11 mm, 0]) }
+  wires = extrude(wire_plan, 6 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

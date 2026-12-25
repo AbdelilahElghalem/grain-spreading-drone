@@ -1,0 +1,28 @@
+partdown 3
+part "Leg bracket" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by machine
+  or made by cast then machine
+  let lean = 17.3881 deg
+  let out = formula(t, is: [t * sin(lean), 0, -t * cos(lean)])
+  sketch pad_plan on xy { pad = rect(44 mm, 54 mm, corner: 6 mm) }
+  pad = extrude(pad_plan, 8 mm, down: true)
+  socket = tube(along: [out(7 mm), out(52 mm)], d: 33 mm)
+  frame strut_top = place(origin: out(14 mm), z: [-sin(lean), 0, cos(lean)], x: [cos(lean), 0, sin(lean)])
+  // Angled bore for the leg tube
+  sketch bore_plan on strut_top { bore = circle(d: 25 mm) }
+  bore = cut(bore_plan, depth: 60 mm)
+  screws = hole(pad.top, at: [[12 mm, -18 mm], [-12 mm, 18 mm]], d: 5 mm)
+  // Bolt right through the socket and the leg tube, with flats for its head and nut
+  let bx = 40 mm * sin(lean)
+  let bz = -40 mm * cos(lean)
+  leg_bolt_hole = cut(along: [[bx, -20 mm, bz], [bx, 20 mm, bz]], d: 5.5 mm)
+  sketch flat_front on xz(20 mm) { flat = circle(d: 11 mm, center: [bx, bz]) }
+  flat_front_cut = cut(flat_front, depth: 4.5 mm)
+  sketch flat_back on xz(-15.5 mm) { flat = circle(d: 11 mm, center: [bx, bz]) }
+  flat_back_cut = cut(flat_back, depth: 4.5 mm)
+  frame bolt_seat = place(origin: [bx, -15.5 mm, bz], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_seat = place(origin: [bx, 15.5 mm, bz], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

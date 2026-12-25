@@ -1,0 +1,20 @@
+partdown 3
+part "Obstacle radar" {
+  material "ABS"
+  color "#24272a"
+  mass 77 g
+  bought
+  designation "Nanoradar MR72, 77 GHz, CAN"
+  // Overall size and weight from the maker's page: 100 x 57 x 16.5 mm, 77 g
+  sketch body_plan on xy { body = rect(84 mm, 57 mm, corner: 5 mm) }
+  body = extrude(body_plan, 16.5 mm)
+  soft_front = fillet(edges(body.end, body.sides), 2.5 mm)
+  // rough: ears and holes are read off the product photo, so check them on the real radar
+  sketch ear_plan on xy { ears = rect(100 mm, 14 mm, center: [0, 21.5 mm], corner: 4 mm) + rect(100 mm, 14 mm, center: [0, -21.5 mm], corner: 4 mm) }
+  ears = extrude(ear_plan, 3.5 mm)
+  ear_holes = hole(ears.end, at: [[45.5 mm, 21.5 mm], [45.5 mm, -21.5 mm], [-45.5 mm, 21.5 mm], [-45.5 mm, -21.5 mm]], d: 3.5 mm)
+  sketch gland_plan on yz(41 mm) { gland = circle(d: 7 mm, center: [0, 8 mm]) }
+  gland = extrude(gland_plan, 14 mm)
+  frame screw_seats = axis(ear_holes, at: ears.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

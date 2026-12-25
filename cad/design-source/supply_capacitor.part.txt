@@ -1,0 +1,14 @@
+partdown 3
+part "Supply capacitor" {
+  material "6061-T6"
+  color "#2c3e57"
+  mass 3 g
+  bought
+  designation "Panasonic EEU-FR2A101, 100 uF, 100 V"
+  // Size from the shop page: 10 mm across, 20 mm tall
+  sketch can_plan on xy { can = circle(d: 10 mm) }
+  can = extrude(can_plan, 20 mm)
+  soft_top = fillet(edges(can.end, can.sides), 0.8 mm)
+  color can.end "#c9ced3"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Electronics cover" {
+  material "PA12"
+  color "#e8702a"
+  made by print(process: "SLS") then coat
+  or made by thermoform, material "ABS"
+  param wall = 2 mm in 1.5..4 mm "Wall"
+  param height = 62 mm in 45..80 mm "Height"
+  // Sloped shell, low at the nose
+  sketch low on xy { outline = rect(158 mm, 110 mm, center: [0, -170 mm], corner: 22 mm) }
+  sketch high on xy(height) { outline = rect(110 mm, 62 mm, center: [0, -156 mm], corner: 18 mm) }
+  shell_body = loft([low, high])
+  hollow = shell(open: shell_body.start, wall: wall)
+  // Foot for one thumb screw, reached by hand from above
+  // why: at the corner, because the filler cap leaves no room for fingers in the middle of the rear cover
+  sketch foot_plan on xy { foot = slot(from: [66 mm, -212 mm], to: [82 mm, -228 mm], width: 24 mm) }
+  foot = extrude(foot_plan, 3 mm)
+  screw_way = hole(foot.end.near([82 mm, -236 mm, 3 mm]), at: [82 mm, -228 mm], d: 5.5 mm)
+  // Two hooks on the battery side go through slots and grip under the plate
+  sketch hook_view on yz(20 mm) { hook = polygon([[-115.9 mm, 0.2 mm], [-117 mm, 0.2 mm], [-117 mm, -3.2 mm], [-114 mm, -3.2 mm], [-114 mm, -5.4 mm], [-119.5 mm, -5.4 mm], [-119.5 mm, 9 mm], [-116.8 mm, 9 mm]]) }
+  hook_right = extrude(hook_view, 10 mm, both: true)
+  hook_left = mirror(hook_right, across: yz)
+  // Side vents cool the electronics
+  sketch vent_plan on yz { vents = repeat(slot(from: [-190 mm, 16 mm], to: [-150 mm, 16 mm], width: 4 mm), at: [[0, 0], [0, 9 mm], [0, 18 mm]]) }
+  vents = cut(vent_plan)
+  frame screw_seat = place(origin: [82 mm, -228 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

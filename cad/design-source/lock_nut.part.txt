@@ -1,0 +1,10 @@
+partdown 3
+part "M5 lock nut" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 10511 - M5 - A2"
+  sketch plan on xy { nut = ngon(6, across: 8 mm) - circle(d: 5 mm) }
+  nut = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

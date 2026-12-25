@@ -1,0 +1,22 @@
+partdown 3
+part "Power board components" {
+  material "ABS"
+  color "#26292d"
+  mass 4 g
+  bought
+  // Comes with the power board: buzzer, voltage converters and plug pins
+  designation ""
+  sketch low_plan on xy(4.6 mm) { chips = rect(7 mm, 7 mm, center: [6 mm, -152 mm]) + rect(6 mm, 6 mm, center: [15 mm, -160 mm]) + rect(5 mm, 4 mm, center: [-5 mm, -159 mm]) + rect(5 mm, 4 mm, center: [6 mm, -162 mm]) }
+  chips = extrude(low_plan, 2.2 mm)
+  sketch coil_plan on xy(4.6 mm) { coils = rect(8 mm, 8 mm, center: [-14 mm, -152 mm], corner: 1 mm) + circle(d: 10 mm, center: [15 mm, -149 mm]) }
+  coils = extrude(coil_plan, 4.5 mm)
+  sketch buzzer_plan on xy(4.6 mm) { buzzer = circle(d: 9 mm, center: [-13 mm, -168 mm]) }
+  buzzer = extrude(buzzer_plan, 5.5 mm)
+  sketch buzzer_hole_plan on buzzer.top { buzzer_hole = circle(d: 2 mm, center: [-13 mm, -168 mm]) }
+  buzzer_hole = cut(buzzer_hole_plan, depth: 2 mm)
+  sketch header_plan on xy(4.6 mm) { headers = rect(18 mm, 5.2 mm, center: [12 mm, -138.4 mm]) + rect(10.4 mm, 2.6 mm, center: [-16 mm, -138 mm]) + rect(9 mm, 4.5 mm, center: [-3 mm, -138.4 mm]) }
+  headers = extrude(header_plan, 2.6 mm)
+  sketch pin_plan on xy(7.2 mm) { pins = repeat(rect(0.7 mm, 0.7 mm), at: row(from: [4.4 mm, -137.1 mm], to: [19.6 mm, -137.1 mm], count: 7)) + repeat(rect(0.7 mm, 0.7 mm), at: row(from: [4.4 mm, -139.7 mm], to: [19.6 mm, -139.7 mm], count: 7)) + repeat(rect(0.7 mm, 0.7 mm), at: row(from: [-19.8 mm, -138 mm], to: [-12.2 mm, -138 mm], count: 4)) }
+  pins = extrude(pin_plan, 9.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

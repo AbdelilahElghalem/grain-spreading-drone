@@ -1,0 +1,10 @@
+partdown 3
+part "Fuse nut" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "ISO 4032 - M8 - A2-70"
+  sketch plan on xy { nut = ngon(6, across: 13 mm) - circle(d: 8.2 mm) }
+  nut = extrude(plan, 6.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

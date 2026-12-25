@@ -1,0 +1,23 @@
+partdown 3
+part "Radio air unit" {
+  material "ABS"
+  color "#f4f5f6"
+  mass 100 g
+  bought
+  designation "SIYI MK15 Agriculture, air unit"
+  // Size from the maker: 70 x 55 x 22.5 mm, 100 g
+  // rough: sockets, fan and antennas are placed by eye
+  sketch box_plan on xy(3 mm) { box = rect(70 mm, 55 mm, center: [-41 mm, 204.5 mm], corner: 4 mm) }
+  box = extrude(box_plan, 22.5 mm)
+  soft_top = fillet(edges(box.end, box.sides), 1.5 mm)
+  sketch fan_plan on xy(25.5 mm) { fan = circle(d: 26 mm, center: [-41 mm, 206 mm]) - circle(d: 11 mm, center: [-41 mm, 206 mm]) }
+  fan = cut(fan_plan, depth: 2.5 mm)
+  sketch port_view on xz(-177 mm) { ports = rect(9 mm, 5 mm, center: [-62 mm, 12 mm]) + rect(9 mm, 5 mm, center: [-48 mm, 12 mm]) + rect(9 mm, 5 mm, center: [-34 mm, 12 mm]) + rect(9 mm, 5 mm, center: [-20 mm, 12 mm]) }
+  ports = extrude(port_view, 1.5 mm)
+  // Two antennas, upright and apart from each other
+  sketch joint_plan on xz(-230 mm) { antenna_joints = circle(d: 7 mm, center: [-66 mm, 14 mm]) + circle(d: 7 mm, center: [-16 mm, 14 mm]) }
+  antenna_joints = extrude(joint_plan, 8 mm, down: true)
+  sketch antenna_plan on xy(9 mm) { antennas = circle(d: 9 mm, center: [-66 mm, 238 mm]) + circle(d: 9 mm, center: [-16 mm, 238 mm]) }
+  antennas = extrude(antenna_plan, 110 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Spreader disc" {
+  material "PA12"
+  color "#e8702a"
+  made by print(process: "SLS")
+  or made by machine, material "6061-T6"
+  param disc_d = 240 mm in 235..260 mm "Disc diameter"
+  param vane_h = 14 mm in 8..15 mm "Vane height"
+  sketch plate_plan on xy(-3 mm) { plate = circle(d: disc_d) }
+  plate = extrude(plate_plan, 3 mm)
+  // Four curved vanes that fling the grain outward
+  sketch vane_plan on xy(-1 mm) { vanes = spin(stroke([34 mm, 0], arc([114 mm, -22 mm], radius: 190 mm, way: cw), width: 3 mm), count: 4) }
+  vanes = extrude(vane_plan, vane_h + 1 mm)
+  // Thicker middle that is screwed to the metal hub
+  sketch pad_plan on xy(-1 mm) { pad = circle(d: 46 mm) }
+  pad = extrude(pad_plan, 4 mm)
+  sketch centre_plan on xy(3 mm) { centre = circle(d: 12.1 mm) }
+  centre = cut(centre_plan, depth: 3 mm)
+  sketch screw_plan on xy { hub_screw_holes = repeat(circle(d: 4.5 mm), at: ring(center: [0, 0], d: 30 mm, count: 4, start: 45 deg)) }
+  hub_screw_holes = cut(screw_plan)
+  sketch head_plan on xy(-0.6 mm) { hub_screw_heads = repeat(circle(d: 8.2 mm), at: ring(center: [0, 0], d: 30 mm, count: 4, start: 45 deg)) }
+  hub_screw_heads = cut(head_plan, depth: 5 mm)
+  frame hub_screw_seats = spin(place(origin: [10.6066 mm, 10.6066 mm, -0.6 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

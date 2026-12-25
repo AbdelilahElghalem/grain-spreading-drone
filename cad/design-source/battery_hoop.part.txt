@@ -1,0 +1,17 @@
+partdown 3
+part "Battery hoop" {
+  material "6061-T6"
+  color "#e8702a"
+  made by laser then bend then coat
+  or made by print, material "PETG", warning "May crack in a hard landing"
+  param inner_w = 172.6 mm in 120..181 mm "Inside width"
+  param inner_h = 129 mm in 80..150 mm "Inside height"
+  param band = 20 mm in 15..30 mm "Band width"
+  let a = inner_w / 2
+  // Bent band that holds the battery down and sideways
+  sketch side_view on yz { band_line = stroke([[-a - 26 mm, 1 mm], [-a - 1 mm, 1 mm], [-a - 1 mm, inner_h + 1 mm], [a + 1 mm, inner_h + 1 mm], [a + 1 mm, 1 mm], [a + 26 mm, 1 mm]], width: 2 mm) }
+  hoop = extrude(side_view, band, both: true)
+  sketch feet_plan on xy(2 mm) { feet = repeat(circle(d: 5.5 mm), at: [[0, 102 mm], [0, -102 mm]]) }
+  feet = cut(feet_plan, depth: 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

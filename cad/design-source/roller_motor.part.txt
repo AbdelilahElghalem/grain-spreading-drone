@@ -1,0 +1,23 @@
+partdown 3
+part "Roller motor" {
+  material "6061-T6"
+  color "#565d63"
+  mass 205 g
+  bought
+  designation "Pololu 4693, 37D 50:1 gear motor, 24 V, 200 rpm, encoder"
+  // Sizes from the maker's drawing. The body sits 7 mm to one side of the shaft
+  sketch gearbox_plan on xy { gearbox = circle(d: 36.8 mm, center: [7 mm, 0]) }
+  gearbox = extrude(gearbox_plan, 24 mm)
+  sketch can_plan on xy(24 mm) { can = circle(d: 34.8 mm, center: [7 mm, 0]) }
+  can = extrude(can_plan, 30.7 mm)
+  sketch encoder_plan on xy(54.7 mm) { encoder = circle(d: 34 mm, center: [7 mm, 0]) }
+  encoder = extrude(encoder_plan, 15.4 mm)
+  sketch boss_plan on xy { boss = circle(d: 12 mm) }
+  boss = extrude(boss_plan, 6 mm, down: true)
+  sketch way_plan on xy(10 mm) { shaft_way = circle(d: 6.6 mm) }
+  shaft_way = cut(way_plan, depth: 20 mm)
+  // why: the maker warns not to screw in deeper than 3 mm
+  sketch tap_plan on xy(3 mm) { taps = repeat(circle(d: 3 mm), at: ring(center: [7 mm, 0], d: 31 mm, count: 6, start: 30 deg)) }
+  taps = cut(tap_plan, depth: 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

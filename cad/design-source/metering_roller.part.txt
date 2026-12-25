@@ -1,0 +1,27 @@
+partdown 3
+part "Metering roller" {
+  material "PA12"
+  color "#e8702a"
+  made by print(process: "SLS")
+  or made by injection_mold
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  param roller_d = 52 mm in 50..52.2 mm "Roller diameter"
+  param core_d = 24 mm in 20..30 mm "Core diameter"
+  param length = 73 mm in 72..73.4 mm "Roller length"
+  param twist = 30 deg in 0..36 deg "Vane twist"
+  // Six pockets carry the grain round. The twist evens out the flow
+  let section = formula(a, is: turn(circle(d: core_d) + spin(rect(roller_d / 2 - 11 mm, 2.6 mm, center: [roller_d / 4 + 5.5 mm, 0]), count: 6), a))
+  sketch first on xy { outline = section(0 deg) }
+  sketch middle on xy(length / 2) { outline = section(twist / 2) }
+  sketch last on xy(length) { outline = section(twist) }
+  roller = loft([first, middle, last])
+  // Bore for the steel axle pin
+  sketch pin_plan on xy(18.7 mm) { pin_bore = circle(d: 8 mm) }
+  pin_bore = cut(pin_plan, depth: 18.7 mm)
+  // Flat-sided bore that the motor shaft turns
+  sketch drive_plan on xy(length) { drive_bore = circle(d: 6.1 mm) & rect(6.1 mm, 5.6 mm, center: [0, -0.25 mm]) }
+  drive_bore = cut(drive_plan, depth: 17 mm)
+  frame drive_end = place(origin: [0, 0, 57.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_end = place(origin: [0, 0, -5.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Terrain radar" {
+  material "ABS"
+  color "#33383d"
+  mass 95 g
+  bought
+  designation "Nanoradar NRA24, 24 GHz, CAN"
+  // Sizes and holes from the maker's manual: 129.8 x 69.9 x 14.5 mm, four 3.5 mm holes 116.9 x 55 mm apart. 95 g with its cable
+  sketch body_plan on xy { body = rect(106.8 mm, 69.9 mm, corner: 6 mm) }
+  body = extrude(body_plan, 14.5 mm, down: true)
+  // rough: the ears' thickness is read off the drawing
+  sketch ear_plan on xy { ears = repeat(circle(d: 12.9 mm), at: [[58.45 mm, 27.5 mm], [58.45 mm, -27.5 mm], [-58.45 mm, 27.5 mm], [-58.45 mm, -27.5 mm]]) + rect(116.9 mm, 12.9 mm, center: [0, 27.5 mm]) + rect(116.9 mm, 12.9 mm, center: [0, -27.5 mm]) }
+  ears = extrude(ear_plan, 3.6 mm, down: true)
+  sketch hole_plan on xy { ear_holes = repeat(circle(d: 3.5 mm), at: [[58.45 mm, 27.5 mm], [58.45 mm, -27.5 mm], [-58.45 mm, 27.5 mm], [-58.45 mm, -27.5 mm]]) }
+  ear_holes = cut(hole_plan)
+  sketch gland_plan on yz(-69 mm) { gland = circle(d: 8 mm, center: [0, -7.5 mm]) }
+  gland = extrude(gland_plan, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

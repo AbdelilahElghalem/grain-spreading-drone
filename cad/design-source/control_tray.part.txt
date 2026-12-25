@@ -1,0 +1,23 @@
+partdown 3
+part "Control tray" {
+  material "PA12"
+  color "#e9ebec"
+  made by print(process: "SLS")
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  param floor_t = 3 mm in 2.5..4 mm "Floor thickness"
+  // Wedge that fits between two arms. It hangs from the upper plate, 4 mm above the lower one, so it can drop and slide out
+  sketch plan on xy { outline = polygon([[-12 mm, 97 mm], [12 mm, 97 mm], [12 mm, 131 mm], [46 mm, 131 mm], [64 mm, 165 mm], [64 mm, 238 mm], [-64 mm, 238 mm], [-64 mm, 165 mm], [-46 mm, 131 mm], [-12 mm, 131 mm]], corner: 3 mm) - circle(d: 16 mm, center: [55 mm, 170 mm]) - circle(d: 16 mm, center: [-55 mm, 170 mm]) }
+  floor = extrude(plan, floor_t)
+  // Three posts for the screws that come through the upper plate
+  sketch post_plan on xy { posts = circle(d: 10 mm, center: [56 mm, 233 mm]) + circle(d: 10 mm, center: [-56 mm, 233 mm]) + circle(d: 10 mm, center: [0, 104 mm]) }
+  posts = extrude(post_plan, 42 mm)
+  post_feet = fillet(edges(posts.sides, floor.end, concave), 1.5 mm)
+  sketch post_tap_plan on xy(42 mm) { post_taps = circle(d: 4 mm, center: [56 mm, 233 mm]) + circle(d: 4 mm, center: [-56 mm, 233 mm]) + circle(d: 4 mm, center: [0, 104 mm]) }
+  post_taps = cut(post_tap_plan, depth: 14 mm)
+  // Pillars for the carrier board
+  sketch stand_plan on xy(floor_t) { stands = repeat(circle(d: 7 mm), at: [[40 mm, 142 mm], [-40 mm, 142 mm], [40 mm, 222 mm], [-40 mm, 222 mm]]) }
+  stands = extrude(stand_plan, 6 mm)
+  sketch stand_tap_plan on xy(9 mm) { stand_taps = repeat(circle(d: 3 mm), at: [[40 mm, 142 mm], [-40 mm, 142 mm], [40 mm, 222 mm], [-40 mm, 222 mm]]) }
+  stand_taps = cut(stand_tap_plan, depth: 7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Motor connector" {
+  material "PA12"
+  color "#e6b422"
+  mass 12 g
+  bought
+  designation "Amass XT60H, plug and socket together"
+  // Width and height from a shop page: 15.7 x 8.1 mm
+  // rough: 38 mm for both halves together is a guess
+  sketch body_plan on xy { body = rect(38 mm, 15.7 mm, corner: 1.2 mm) }
+  body = extrude(body_plan, 8.1 mm)
+  sketch seam_plan on xy(8.1 mm) { seam = rect(0.8 mm, 15.7 mm) }
+  seam = cut(seam_plan, depth: 0.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

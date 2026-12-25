@@ -1,0 +1,14 @@
+partdown 3
+part "Flight controller sockets" {
+  material "PA12"
+  color "#1f9d62"
+  mass 1 g
+  bought
+  // Comes with the flight controller: green plugs for GPS, radio, sensors and CAN
+  designation ""
+  sketch block_plan on xy(13.5 mm) { blocks = rect(4.2 mm, 9.2 mm, center: [-33 mm, -179 mm]) + rect(4.2 mm, 9.2 mm, center: [-32 mm, -165 mm]) + rect(4.2 mm, 9.2 mm, center: [-33 mm, -151 mm]) + rect(4.2 mm, 5.8 mm, center: [-24.5 mm, -182.5 mm]) + rect(4.2 mm, 5.8 mm, center: [-24.5 mm, -175.3 mm]) + rect(4.2 mm, 12.2 mm, center: [-24 mm, -165 mm]) + rect(4.2 mm, 5.8 mm, center: [-24.5 mm, -154.7 mm]) + rect(4.2 mm, 5.8 mm, center: [-24.5 mm, -147.5 mm]) }
+  blocks = extrude(block_plan, 3.2 mm)
+  sketch slot_plan on xy(16.7 mm) { slots = rect(2.4 mm, 7.6 mm, center: [-33 mm, -179 mm]) + rect(2.4 mm, 7.6 mm, center: [-32 mm, -165 mm]) + rect(2.4 mm, 7.6 mm, center: [-33 mm, -151 mm]) + rect(2.4 mm, 4.2 mm, center: [-24.5 mm, -182.5 mm]) + rect(2.4 mm, 4.2 mm, center: [-24.5 mm, -175.3 mm]) + rect(2.4 mm, 10.6 mm, center: [-24 mm, -165 mm]) + rect(2.4 mm, 4.2 mm, center: [-24.5 mm, -154.7 mm]) + rect(2.4 mm, 4.2 mm, center: [-24.5 mm, -147.5 mm]) }
+  slots = cut(slot_plan, depth: 2.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

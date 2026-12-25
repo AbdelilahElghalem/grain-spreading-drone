@@ -1,0 +1,29 @@
+partdown 3
+part "Leg tee" {
+  material "PA12"
+  color "#e9ebec"
+  made by print(process: "SLS")
+  or made by injection_mold
+  // Joins the leg to the skid
+  sketch run_plan on xz { run = circle(d: 33 mm) }
+  run = extrude(run_plan, 54 mm, both: true)
+  sketch stem_plan on xy { stem = circle(d: 32 mm) }
+  stem = extrude(stem_plan, 48 mm)
+  sketch run_bore_plan on xz { run_bore = circle(d: 25 mm) }
+  run_bore = cut(run_bore_plan)
+  sketch stem_bore_plan on xy(48 mm) { stem_bore = circle(d: 25 mm) }
+  stem_bore = cut(stem_bore_plan, depth: 33 mm)
+  // One bolt through the leg tube and one through the skid, with flats for heads and nuts
+  leg_bolt_hole = cut(along: [[-20 mm, 0, 32 mm], [20 mm, 0, 32 mm]], d: 5.5 mm)
+  skid_bolt_hole = cut(along: [[-20 mm, 20 mm, 0], [20 mm, 20 mm, 0]], d: 5.5 mm)
+  sketch flat_right on yz(20 mm) { flats = circle(d: 11 mm, center: [0, 32 mm]) + circle(d: 11 mm, center: [20 mm, 0]) }
+  flats_right = cut(flat_right, depth: 5 mm)
+  sketch flat_left on yz(-15 mm) { flats = circle(d: 11 mm, center: [0, 32 mm]) + circle(d: 11 mm, center: [20 mm, 0]) }
+  flats_left = cut(flat_left, depth: 5 mm)
+  frame leg_bolt_seat = place(origin: [15 mm, 0, 32 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame leg_nut_seat = place(origin: [-15 mm, 0, 32 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame skid_bolt_seat = place(origin: [15 mm, 20 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame skid_nut_seat = place(origin: [-15 mm, 20 mm, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame strut_seat = place(origin: [0, 0, 15 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

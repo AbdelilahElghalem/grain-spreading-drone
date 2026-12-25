@@ -1,0 +1,19 @@
+partdown 3
+part "Grain light sensor" {
+  material "ABS"
+  color "#26292c"
+  mass 3 g
+  bought
+  designation "Adafruit 2168, 5 mm infrared, half of a pair"
+  // Block size from the shop page: 20 x 10 x 8 mm
+  sketch block_plan on xy { block = rect(20 mm, 8 mm, center: [5 mm, 0], corner: 1.5 mm) }
+  block = extrude(block_plan, 10 mm)
+  // rough: the places of the light and the screw hole are guesses
+  sketch light_plan on xy(1 mm) { light = circle(d: 4.8 mm) }
+  light = extrude(light_plan, 2.2 mm, down: true)
+  screw_hole = hole(block.end, at: [10.5 mm, 0], d: 3.2 mm)
+  sketch wire_plan on yz(14 mm) { wire = circle(d: 3 mm, center: [0, 5 mm]) }
+  wire = extrude(wire_plan, 4 mm)
+  frame screw_seat = axis(screw_hole, at: block.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Disc hub" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by turn then mill then drill
+  or made by machine
+  // Metal hub between the motor shaft and the nylon disc
+  sketch spigot_plan on xy { spigot = circle(d: 12 mm) }
+  spigot = extrude(spigot_plan, 4 mm)
+  sketch flange_plan on xy(3 mm) { flange = circle(d: 40 mm) }
+  flange = extrude(flange_plan, 4 mm)
+  sketch boss_plan on xy(6 mm) { boss = circle(d: 22 mm) }
+  boss = extrude(boss_plan, 17 mm)
+  // Bore with a flat, so the shaft can't slip round in it
+  sketch bore_plan on xy(23 mm) { bore = circle(d: 8.1 mm) & rect(8.1 mm, 7.1 mm, center: [0, -0.5 mm]) }
+  bore = cut(bore_plan, depth: 13.5 mm)
+  sketch entry_plan on xy(23 mm) { entry = circle(d: 8.2 mm) }
+  entry = cut(entry_plan, depth: 1.6 mm)
+  // Set screw with a tip on the flat, and a second one at a right angle
+  tip_screw_hole = cut(along: [[0, 2 mm, 16 mm], [0, 12 mm, 16 mm]], d: 4 mm)
+  side_screw_hole = cut(along: [[3 mm, 0, 16 mm], [12 mm, 0, 16 mm]], d: 4 mm)
+  // Tapped for the four screws that come up through the disc
+  sketch tap_plan on xy(7 mm) { taps = repeat(circle(d: 4 mm), at: ring(center: [0, 0], d: 30 mm, count: 4, start: 45 deg)) }
+  taps = cut(tap_plan, depth: 4 mm)
+  frame tip_seat = place(origin: [0, 10.1 mm, 16 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame side_seat = place(origin: [10.1 mm, 0, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Disc speed converter" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#26303c"
+  mass 2 g
+  bought
+  designation "Adafruit 935, MCP4725"
+  // rough: the maker page gives no size, so 25.4 x 17.8 mm is a guess
+  sketch socket_plan on xy { sockets = rect(15.2 mm, 2.5 mm, center: [0 mm, -7.4 mm]) }
+  sockets = extrude(socket_plan, 5 mm)
+  color sockets.sides "#22262a"
+  sketch board_plan on xy(5 mm) { board = rect(25.4 mm, 17.8 mm, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on xy(6.6 mm) { chip = rect(3 mm, 3 mm) }
+  chip = extrude(chip_plan, 1.1 mm)
+  color chip.sides "#4a5056"
+  color chip.end "#4a5056"
+  sketch plugs_plan on xy(6.6 mm) { plugs = rect(4.2 mm, 6 mm, center: [10.3 mm, 0]) + rect(4.2 mm, 6 mm, center: [-10.3 mm, 0]) }
+  plugs = extrude(plugs_plan, 2.9 mm)
+  color plugs.sides "#c9ced3"
+  color plugs.end "#c9ced3"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Main fuse holder" {
+  material "PA12"
+  color "#2b2e31"
+  mass 60 g
+  bought
+  designation "Littelfuse 02980900Z, 500 A, 70 V"
+  // rough: only the M8 studs and M6 mounting holes are known. The outside size is a guess
+  sketch base_plan on xy { base_block = rect(96 mm, 32 mm, corner: 3 mm) }
+  base_block = extrude(base_plan, 5 mm)
+  sketch seat_plan on xy(5 mm) { seats = circle(d: 18 mm, center: [25.4 mm, 0]) + circle(d: 18 mm, center: [-25.4 mm, 0]) }
+  seats = extrude(seat_plan, 4 mm)
+  sketch stud_plan on xy(9 mm) { studs = circle(d: 8 mm, center: [25.4 mm, 0]) + circle(d: 8 mm, center: [-25.4 mm, 0]) }
+  studs = extrude(stud_plan, 13 mm)
+  color studs.sides "#c9ced3"
+  color studs.end "#c9ced3"
+  mount_holes = hole(base_block.end.near([42 mm, 0, 5 mm]), at: [[42 mm, 0], [-42 mm, 0]], d: 6.4 mm)
+  frame screw_seats = axis(mount_holes, at: base_block.end)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

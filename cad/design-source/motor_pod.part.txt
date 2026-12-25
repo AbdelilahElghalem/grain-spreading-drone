@@ -1,0 +1,22 @@
+partdown 3
+part "Motor and speed controller" {
+  material "6061-T6"
+  color "#d9dde0"
+  mass 640 g
+  bought
+  designation "Hobbywing XRotor X8 G2, 12-14S, 40 mm tube"
+  // rough: outline of an X8 class power unit, not the maker's drawing
+  sketch pod_plan on xy(-30 mm) { pod = rect(136 mm, 78 mm, center: [-10 mm, 0], corner: 34 mm) }
+  pod = extrude(pod_plan, 56 mm)
+  pod_edges = fillet(edges(pod.bottom, pod.sides), 10 mm)
+  sketch base_plan on xy(25 mm) { base = circle(d: 104 mm) }
+  base = extrude(base_plan, 8 mm)
+  // Cooling slots under the speed controller
+  sketch fin_plan on pod.bottom { fins = repeat(slot(from: [-46 mm, 0], to: [26 mm, 0], width: 3.5 mm), at: row(from: [0, -21 mm], to: [0, 21 mm], count: 7)) }
+  fins = cut(fin_plan, depth: 6 mm)
+  // Socket for the end of the arm tube
+  sketch socket_plan on yz(36 mm) { bore = circle(d: 40 mm) }
+  socket = cut(socket_plan, depth: 130 mm)
+  frame axis_point = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 0, 36 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

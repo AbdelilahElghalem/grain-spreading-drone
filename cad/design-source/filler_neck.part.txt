@@ -1,0 +1,32 @@
+partdown 3
+part "Filler neck" {
+  material "ASA" (density: 1070 kg/m3, modulus: 2.2 GPa, yield: 40 MPa)
+  color "#e6ecdf"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param opening = 92 mm in 80..92 mm "Filling opening"
+  param crest = 107 mm in 107..107.2 mm "Thread diameter"
+  param pitch = 8 mm in 6..8 mm "Thread pitch"
+  // Flange bonded on the tank's tower
+  sketch flange_plan on xy { flange = rect(204 mm, 100 mm, corner: 12 mm) }
+  flange = extrude(flange_plan, 4 mm)
+  sketch plug_plan on xy { plug = circle(d: 96 mm) }
+  plug = extrude(plug_plan, 3.5 mm, down: true)
+  sketch tube_plan on xy { ring = circle(d: 102 mm) }
+  tube_low = extrude(tube_plan, 33.5 mm)
+  sketch rod_plan on xy(9 mm) { rod = circle(d: crest) }
+  rod = extrude(rod_plan, 24.5 mm)
+  lead_in = chamfer(edges(rod.end, rod.sides), 2 mm)
+  // Coarse thread: the cap comes off in about two and a half turns
+  turns = thread(rod.sides, pitch: pitch, depth: 2.5 mm, root: 3.5 mm, from: rod.end)
+  bore = hole(tube_low.end, at: [0, 0], d: opening)
+  soft_edge = fillet(edges(flange.top, flange.sides), 1.5 mm)
+  // Brass inserts for the click tongue and the strap
+  screw_holes = hole(flange.top, at: [[74 mm, -43 mm], [88 mm, -43 mm], [-88 mm, 0]], d: 4 mm)
+  // Brass inserts for the cap switch bracket
+  sketch switch_tap_plan on xy(4 mm) { switch_taps = circle(d: 4 mm, center: [-87.651 mm, 22.324 mm]) + circle(d: 4 mm, center: [-81.494 mm, 39.239 mm]) }
+  switch_taps = cut(switch_tap_plan, depth: 4 mm)
+  frame switch_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(160 deg), sin(160 deg), 0])
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

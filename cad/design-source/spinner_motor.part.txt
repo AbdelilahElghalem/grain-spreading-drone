@@ -1,0 +1,24 @@
+partdown 3
+part "Spinner motor" {
+  material "6061-T6"
+  color "#565d63"
+  mass 783 g
+  bought
+  designation "NFP-42GP-BL4260, 3.7:1, 24 V, 50 W, 1180 rpm"
+  // Sizes from the maker's outline drawing. The gearbox length for 3.7:1 is from its data table
+  sketch gearbox_plan on xy { gearbox = circle(d: 42 mm) }
+  gearbox = extrude(gearbox_plan, 33.5 mm)
+  sketch can_plan on xy(33.5 mm) { can = circle(d: 42 mm) }
+  can = extrude(can_plan, 59.6 mm)
+  sketch rear_plan on xy(93.1 mm) { rear_bush = circle(d: 17.5 mm) }
+  rear_bush = extrude(rear_plan, 6 mm)
+  // Round step that centres the motor in its shelf
+  sketch pilot_plan on xy { pilot = circle(d: 26 mm) }
+  pilot = extrude(pilot_plan, 2 mm, down: true)
+  sketch way_plan on xy(10 mm) { shaft_way = circle(d: 8.6 mm) }
+  shaft_way = cut(way_plan, depth: 14 mm)
+  sketch tap_plan on xy(6 mm) { taps = repeat(circle(d: 4 mm), at: ring(center: [0, 0], d: 35 mm, count: 4, start: 45 deg)) }
+  taps = cut(tap_plan, depth: 6 mm)
+  frame shaft_end = place(origin: [0, 0, -32 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

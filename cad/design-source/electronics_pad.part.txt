@@ -1,0 +1,14 @@
+partdown 3
+part "Electronics pad" {
+  material "Silicone foam" (density: 250 kg/m3)
+  color "#3a3f44"
+  bought
+  designation "Silicone foam sheet, self-adhesive both sides, 3 mm, cut to {width:mm} x {deep:mm}"
+  param width = 70 mm in 40..90 mm "Width"
+  param deep = 40 mm in 30..70 mm "Depth"
+  param middle = -165 mm in -180..-150 mm "Middle"
+  // why: carbon fiber conducts electricity, so the electronics must not lie on it
+  sketch plan on xy { pad = rect(width, deep, center: [0, middle], corner: 3 mm) }
+  pad = extrude(plan, 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

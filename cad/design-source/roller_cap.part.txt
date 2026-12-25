@@ -1,0 +1,18 @@
+partdown 3
+part "Roller end cap" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  // Takes off with four screws, so the roller slides out for cleaning
+  sketch plate_plan on xy { plate = rect(58 mm, 62 mm, corner: 5 mm) }
+  plate = extrude(plate_plan, 6 mm)
+  sketch spigot_plan on xy { spigot = circle(d: 52.8 mm) }
+  spigot = extrude(spigot_plan, 6 mm, down: true)
+  // Seat for the roller bearing
+  bearing_seat = hole(spigot.bottom, at: [0, 0], d: 16 mm, depth: 5 mm)
+  screw_holes = hole(plate.top, at: [[25 mm, 26 mm], [25 mm, -26 mm], [-25 mm, 26 mm], [-25 mm, -26 mm]], d: 3.4 mm)
+  frame screw_seats = axis(screw_holes, at: plate.top)
+  frame bearing_spot = place(origin: [0, 0, -6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

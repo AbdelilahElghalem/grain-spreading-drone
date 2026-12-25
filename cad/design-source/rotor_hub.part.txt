@@ -1,0 +1,29 @@
+partdown 3
+part "Motor bell and propeller hub" {
+  material "6061-T6"
+  color "#3a3f44"
+  mass 345 g
+  bought
+  designation ""
+  // rough: comes with the motor unit
+  sketch bell_plan on xy { bell = circle(d: 100 mm) }
+  bell = extrude(bell_plan, 32 mm)
+  sketch stub_plan on xy { stub = circle(d: 20 mm) }
+  stub = extrude(stub_plan, 3 mm, down: true)
+  bell_rim = fillet(edges(bell.top, bell.sides), 6 mm)
+  sketch vent_plan on bell.top { 
+    vent = slot(from: [31 mm, 0], to: [39 mm, 0], width: 6 mm)
+    vents = spin(turn(vent, 50 deg), count: 5, step: 20 deg) + spin(turn(vent, 230 deg), count: 5, step: 20 deg)
+  }
+  vents = cut(vent_plan, depth: 10 mm)
+  sketch grip_plan on bell.top { grip = slot(from: [-38 mm, 0], to: [38 mm, 0], width: 30 mm) }
+  grip_low = extrude(grip_plan, 5 mm)
+  sketch post_plan on xy(30 mm) { post = circle(d: 22 mm) }
+  post = extrude(post_plan, 20 mm)
+  sketch cap_plan on xy(47.4 mm) { cap = slot(from: [-38 mm, 0], to: [38 mm, 0], width: 30 mm) }
+  cap = extrude(cap_plan, 3 mm)
+  sketch pin_plan on xy(35 mm) { pins = repeat(circle(d: 8 mm), at: [[-38 mm, 0], [38 mm, 0]]) }
+  pins = extrude(pin_plan, 17 mm)
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame blade_seats = spin(place(origin: [38 mm, 0, 42.2 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 2, about: z)
+}

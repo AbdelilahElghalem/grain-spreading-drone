@@ -1,0 +1,19 @@
+partdown 3
+part "Motor connector holder" {
+  material "PA12"
+  color "#e9ebec"
+  made by print(process: "SLS")
+  or made by injection_mold
+  // Round holder in the middle of the frame. Each motor's cable comes out of its arm right behind its own pocket
+  sketch disc_plan on xy { disc = circle(d: 164 mm) - circle(d: 60 mm) }
+  disc = extrude(disc_plan, 3 mm)
+  // Edge that clips into the round opening of the lower plate
+  sketch edge_plan on xy { edge = circle(d: 99.4 mm) - circle(d: 94 mm) }
+  edge = extrude(edge_plan, 5 mm, down: true)
+  sketch lip_plan on xy(-3.3 mm) { lips = (circle(d: 102 mm) - circle(d: 95 mm)) & spin(rect(20 mm, 16 mm, center: [48 mm, 0]), count: 3) }
+  lips = extrude(lip_plan, 1.7 mm, down: true)
+  sketch pocket_plan on xy(3 mm) { pockets = spin(rect(42 mm, 20.6 mm, center: [55 mm, 0], corner: 1.5 mm) - rect(38.4 mm, 16.6 mm, center: [55 mm, 0]) - rect(50 mm, 11 mm, center: [55 mm, 0]), count: 6) }
+  pockets = extrude(pocket_plan, 8 mm)
+  frame plug_seats = spin(place(origin: [55 mm, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 6, about: z)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

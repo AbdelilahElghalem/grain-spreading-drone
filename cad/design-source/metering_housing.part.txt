@@ -1,0 +1,68 @@
+partdown 3
+part "Metering housing" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by machine
+  or made by print(process: "SLS"), material "PA12"
+  param pocket_d = 53 mm in 52.6..54 mm "Roller pocket diameter"
+  param mouth = 34 mm in 28..36 mm "Inlet and outlet width"
+  // Flange that hangs between the cradle panels, under the tank
+  sketch flange_plan on xy(-301 mm) { flange = rect(120 mm, 107 mm, center: [0, -6.5 mm], corner: 8 mm) }
+  flange = extrude(flange_plan, 12 mm, down: true)
+  // Body around the metering roller
+  sketch body_plan on xy(-305 mm) { body = rect(86 mm, 62 mm) }
+  body = extrude(body_plan, 77 mm, down: true)
+  // Shelf behind the roller. The disc motor stands on it with its shaft pointing down
+  sketch shelf_plan on xy(-372 mm) { shelf = rect(36 mm, 45 mm, center: [0, 48.5 mm]) + circle(d: 46 mm, center: [0, 71 mm]) }
+  shelf = extrude(shelf_plan, 6 mm, down: true)
+  sketch pilot_plan on xy(-372 mm) { pilot = circle(d: 26.2 mm, center: [0, 71 mm]) }
+  pilot = cut(pilot_plan, depth: 8 mm)
+  sketch motor_screw_plan on xy(-372 mm) { motor_holes = repeat(circle(d: 4.5 mm), at: ring(center: [0, 71 mm], d: 35 mm, count: 4, start: 45 deg)) }
+  motor_holes = cut(motor_screw_plan, depth: 8 mm)
+  sketch motor_head_plan on xy(-375.5 mm) { motor_heads = repeat(circle(d: 8.2 mm), at: ring(center: [0, 71 mm], d: 35 mm, count: 4, start: 45 deg)) }
+  motor_heads = cut(motor_head_plan, depth: 5 mm)
+  // Sloped inlet that feeds grain onto the roller, steep enough for wheat
+  sketch inlet_top on xy(-301 mm) { opening = rect(78 mm, 78 mm, corner: 17 mm) }
+  sketch inlet_low on xy(-323 mm) { opening = rect(70 mm, mouth, corner: 6 mm) }
+  inlet = cut(loft: [inlet_top, inlet_low])
+  sketch throat_plan on xy(-322 mm) { throat = rect(70 mm, mouth, corner: 6 mm) }
+  throat = cut(throat_plan, depth: 62 mm)
+  frame cap_face = place(origin: [-43 mm, 0, -344 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame inner_wall = place(origin: [37 mm, 0, -344 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  // Round pocket, open to the left so the roller slides in
+  sketch pocket_plan on cap_face { pocket = circle(d: pocket_d) }
+  pocket = cut(pocket_plan, depth: 80 mm)
+  // Tapped holes for the end cap
+  sketch cap_tap_plan on cap_face { cap_taps = repeat(circle(d: 3 mm), at: [[25 mm, 26 mm], [25 mm, -26 mm], [-25 mm, 26 mm], [-25 mm, -26 mm]]) }
+  cap_taps = cut(cap_tap_plan, depth: 8 mm)
+  // Way through for the motor shaft and its three screws
+  sketch drive_plan on inner_wall {
+    // The motor's body sits 7 mm above its shaft, so its screws do too
+    shaft_way = circle(d: 12.6 mm)
+    drive_holes = repeat(circle(d: 3.4 mm), at: ring(center: [7 mm, 0], d: 31 mm, count: 3, start: 30 deg))
+  }
+  drive_holes = cut(drive_plan, depth: 6 mm)
+  sketch recess_plan on inner_wall { recesses = repeat(circle(d: 6.2 mm), at: ring(center: [7 mm, 0], d: 31 mm, count: 3, start: 30 deg)) }
+  recesses = cut(recess_plan, depth: 2.5 mm)
+  // Tapped in both sides for the cradle panels
+  sketch panel_tap_right on yz(60 mm) { panel_taps = circle(d: 4 mm, center: [-45 mm, -307 mm]) + circle(d: 4 mm, center: [40 mm, -307 mm]) }
+  panel_taps_right = cut(panel_tap_right, depth: 9 mm)
+  sketch panel_tap_left on yz(-51 mm) { panel_taps = circle(d: 4 mm, center: [-45 mm, -307 mm]) + circle(d: 4 mm, center: [40 mm, -307 mm]) }
+  panel_taps_left = cut(panel_tap_left, depth: 9 mm)
+  // Tapped at the front and back for the disc cover
+  sketch cover_tap_front on xz(31 mm) { cover_taps = circle(d: 4 mm, center: [28 mm, -371 mm]) + circle(d: 4 mm, center: [-28 mm, -371 mm]) }
+  cover_taps_front = cut(cover_tap_front, depth: 9 mm)
+  sketch cover_tap_back on xz(-22 mm) { cover_taps = circle(d: 4 mm, center: [28 mm, -371 mm]) + circle(d: 4 mm, center: [-28 mm, -371 mm]) }
+  cover_taps_back = cut(cover_tap_back, depth: 9 mm)
+  // Light beam across the outlet, just under the roller, that sees falling grain
+  sketch beam_plan on yz(50 mm) { beam = circle(d: 5 mm, center: [0, -377.2 mm]) }
+  beam = cut(beam_plan, depth: 100 mm)
+  sketch sensor_plan_right on yz(43 mm) { sensor_tap = circle(d: 3 mm, center: [10.5 mm, -377.2 mm]) }
+  sensor_tap_right = cut(sensor_plan_right, depth: 5 mm)
+  sketch sensor_plan_left on yz(-38 mm) { sensor_tap = circle(d: 3 mm, center: [10.5 mm, -377.2 mm]) }
+  sensor_tap_left = cut(sensor_plan_left, depth: 5 mm)
+  frame roller_seat = place(origin: [-36.5 mm, 0, -344 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame drive_face = place(origin: [43 mm, 0, -344 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame motor_face = place(origin: [0, 71 mm, -372 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

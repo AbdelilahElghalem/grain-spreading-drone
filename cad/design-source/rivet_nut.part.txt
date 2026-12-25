@@ -1,0 +1,11 @@
+partdown 3
+part "Rivet nut" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  // rough: body length and hole size are typical of an M5 rivet nut, so check the one you buy
+  designation "Rivet nut M5, flush reduced head, for 3 mm sheet"
+  sketch plan on xy { body = circle(d: 7 mm) - circle(d: 5 mm) }
+  body = extrude(plan, 13 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

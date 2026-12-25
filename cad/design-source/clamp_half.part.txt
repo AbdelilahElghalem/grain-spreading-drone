@@ -1,0 +1,20 @@
+partdown 3
+part "Arm clamp half" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by machine
+  or made by print(process: "SLS"), material "PA12", warning "Plastic creeps, so the bolts can loosen"
+  param width = 64 mm in 60..80 mm "Width"
+  param length = 40 mm in 25..60 mm "Length along the arm"
+  param tube_d = 40 mm in 30..50 mm "Tube diameter"
+  param height = 23 mm in 22..30 mm "Height above tube axis"
+  // The 0.5 mm below each half leaves a gap, so the bolts grip the tube
+  sketch arch on yz {
+    block = polygon([[-width / 2, 0.5 mm], [width / 2, 0.5 mm], [width / 2, height], [-width / 2, height]])
+    tube = circle(d: tube_d)
+    side_view = block - tube
+  }
+  arch_body = extrude(arch, length, both: true)
+  bolts = hole(arch_body.top, at: [[0, 26 mm], [0, -26 mm]], d: 5.5 mm)
+  frame axis_point = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

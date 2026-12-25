@@ -1,0 +1,23 @@
+partdown 3
+part "Roller motor driver" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4f"
+  mass 3.3 g
+  bought
+  designation "Pololu G2 24v13, no. 2992"
+  // Size from the maker: 33 x 20 mm. rough: the parts on it are placed by eye
+  sketch socket_plan on xy { sockets = rect(2.5 mm, 19.5 mm, center: [14.9 mm, 0 mm]) + rect(2.5 mm, 19.5 mm, center: [-14.9 mm, 0 mm]) }
+  sockets = extrude(socket_plan, 5 mm)
+  color sockets.sides "#22262a"
+  sketch board_plan on xy(5 mm) { board = rect(33 mm, 20 mm, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chips_plan on xy(6.6 mm) { chips = repeat(rect(5 mm, 6 mm), at: [[-5 mm, 5 mm], [1 mm, 5 mm], [-5 mm, -5 mm], [1 mm, -5 mm]]) }
+  chips = extrude(chips_plan, 1.1 mm)
+  color chips.sides "#22262a"
+  color chips.end "#22262a"
+  sketch blocks_plan on xy(6.6 mm) { blocks = rect(7.6 mm, 19.6 mm, center: [-12 mm, 0]) }
+  blocks = extrude(blocks_plan, 10 mm)
+  color blocks.sides "#3c7a4f"
+  color blocks.end "#3c7a4f"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

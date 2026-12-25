@@ -1,0 +1,18 @@
+partdown 3
+part "Cap switch bracket" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by laser then bend
+  or made by print(process: "SLS"), material "PA12"
+  param sheet = 2.5 mm in 2..3 mm "Sheet thickness"
+  // Angle that stands on the filler neck and holds the switch beside the cap
+  sketch side_view on xz { angle_bar = polygon([[78.7 mm, 4 mm], [98 mm, 4 mm], [98 mm, 4 mm + sheet], [78.7 mm + sheet, 4 mm + sheet], [78.7 mm + sheet, 37.5 mm], [78.7 mm, 37.5 mm]]) }
+  angle_bar = extrude(side_view, 32 mm, both: true)
+  // Slots let the switch slide until it lines up with the magnet
+  sketch slot_plan on xy(4 mm + sheet) { slots = slot(from: [90 mm, 6.5 mm], to: [90 mm, 11.5 mm], width: 4.4 mm) + slot(from: [90 mm, -11.5 mm], to: [90 mm, -6.5 mm], width: 4.4 mm) }
+  slots = cut(slot_plan, depth: 5 mm)
+  sketch tap_plan on yz { taps = circle(d: 3 mm, center: [9.5 mm, 21.5 mm]) + circle(d: 3 mm, center: [-9.5 mm, 21.5 mm]) }
+  taps = cut(tap_plan)
+  frame switch_seat = place(origin: [78.7 mm, 0, 26.5 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

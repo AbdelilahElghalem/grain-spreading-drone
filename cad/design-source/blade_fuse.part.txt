@@ -1,0 +1,17 @@
+partdown 3
+part "Small fuse and holder" {
+  material "PA12"
+  color "#2b2e31"
+  mass 12 g
+  bought
+  designation "Littelfuse 178.6105.0001 with FKS {amps:1} A fuse, 80 V"
+  param amps: count = 5 in 5..10 "Fuse size"
+  // rough: the holder's size is a guess. The fuse is 19 x 5 x 13.2 mm
+  sketch body_plan on xy { body = rect(13 mm, 26 mm, corner: 2 mm) }
+  body = extrude(body_plan, 20 mm)
+  sketch fuse_plan on xy(20 mm) { fuse = rect(5 mm, 19 mm, corner: 1 mm) }
+  fuse = extrude(fuse_plan, 6 mm)
+  color fuse.sides "#d9a066"
+  color fuse.end "#d9a066"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Battery hoop pad" {
+  material "Neoprene" (density: 1230 kg/m3)
+  color "#2b2e31"
+  bought
+  designation "Neoprene strip, self-adhesive, 20 x 4 mm, cut to 150 mm"
+  // why: glued under each hoop and squeezed from 4 to 3 mm, so it presses the battery onto its tray
+  sketch plan on xy { pad = rect(20 mm, 150 mm) }
+  pad = extrude(plan, 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

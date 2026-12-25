@@ -1,0 +1,13 @@
+partdown 3
+part "Load cell spacer" {
+  material "6061-T6"
+  color "#c9ced3"
+  made by saw then drill
+  or made by machine
+  param thick = 6 mm in 4..10 mm "Thickness"
+  param hole_d = 5.5 mm in 4..6 mm "Screw holes"
+  // why: only the ends of a load cell may touch, or it can't bend and weigh
+  sketch plan on xy { block = rect(25 mm, 12.7 mm, center: [7.5 mm, 0]) - circle(d: hole_d) - circle(d: hole_d, center: [15 mm, 0]) }
+  block = extrude(plan, thick, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

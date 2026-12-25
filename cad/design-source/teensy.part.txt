@@ -1,0 +1,27 @@
+partdown 3
+part "Spreader computer" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4f"
+  mass 3 g
+  bought
+  designation "PJRC Teensy 4.0"
+  // rough: the size (35.6 x 17.8 mm) and the parts on it are drawn from memory and photos
+  sketch socket_plan on xy { sockets = rect(2.5 mm, 35 mm, center: [-7.6 mm, 0 mm]) + rect(2.5 mm, 35 mm, center: [7.6 mm, 0 mm]) }
+  sockets = extrude(socket_plan, 5 mm)
+  color sockets.sides "#22262a"
+  sketch board_plan on xy(5 mm) { board = rect(17.8 mm, 35.6 mm, corner: 1 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on xy(6.6 mm) { chip = rect(10 mm, 10 mm, center: [0, -2 mm], corner: 0.5 mm) }
+  chip = extrude(chip_plan, 1.3 mm)
+  color chip.sides "#22262a"
+  color chip.end "#22262a"
+  sketch usb_plan on xy(6.6 mm) { usb = rect(7.6 mm, 5.6 mm, center: [0, 15.8 mm], corner: 0.8 mm) }
+  usb = extrude(usb_plan, 2.6 mm)
+  color usb.sides "#c9ced3"
+  color usb.end "#c9ced3"
+  sketch button_plan on xy(6.6 mm) { button = rect(3 mm, 3 mm, center: [0, -13 mm]) }
+  button = extrude(button_plan, 1.8 mm)
+  color button.sides "#e9ebec"
+  color button.end "#e9ebec"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

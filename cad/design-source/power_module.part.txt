@@ -1,0 +1,13 @@
+partdown 3
+part "Power board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4f"
+  mass 11 g
+  bought
+  designation "Sky-Drones SmartAP PDB, 14S, 400 A peak (provisional)"
+  // Size from its documentation: 65 x 65 x 14 mm, 16 g with its parts, four 3 mm holes
+  // rough: the holes and pads are placed by eye from the maker's photo
+  sketch plan on xy(3 mm) { outline = rect(65 mm, 65 mm, center: [0, -168 mm], corner: 1.5 mm) - repeat(circle(d: 3.2 mm), at: [[28.5 mm, -139.5 mm], [-28.5 mm, -139.5 mm], [28.5 mm, -196.5 mm], [-28.5 mm, -196.5 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

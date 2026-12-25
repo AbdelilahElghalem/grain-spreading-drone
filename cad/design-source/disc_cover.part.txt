@@ -1,0 +1,22 @@
+partdown 3
+part "Spreader disc cover" {
+  material "6061-T6"
+  color "#17191b"
+  made by laser then bend then coat
+  or made by print(process: "SLS"), material "PA12"
+  param cover_d = 250 mm in 240..270 mm "Cover diameter"
+  param sheet = 2 mm in 1.5..3 mm "Sheet thickness"
+  // Still plate above the spinning disc. The side stays open so the grain flies out
+  // The openings fit the grain outlet and the disc motor
+  sketch plan on xy(-380 mm) { cover = circle(d: cover_d, center: [0, 71 mm]) - rect(88 mm, 62 mm) - circle(d: 46 mm, center: [0, 71 mm]) }
+  cover = extrude(plan, sheet)
+  // Room for the two grain light sensors
+  sketch sensor_plan on xy(-377 mm) { sensor_room = rect(13 mm, 28 mm, center: [49.5 mm, 6.5 mm], corner: 2 mm) + rect(13 mm, 28 mm, center: [-49.5 mm, 6.5 mm], corner: 2 mm) }
+  sensor_room = cut(sensor_plan, depth: 4 mm)
+  // Turned-up tabs that screw to the metering housing
+  sketch tab_plan on xy(-380 mm) { tabs = repeat(rect(18 mm, sheet), at: [[28 mm, 31 mm + sheet / 2], [-28 mm, 31 mm + sheet / 2], [28 mm, -31 mm - sheet / 2], [-28 mm, -31 mm - sheet / 2]]) }
+  tabs = extrude(tab_plan, 15 mm)
+  sketch hole_plan on xz { screw_holes = circle(d: 4.5 mm, center: [28 mm, -371 mm]) + circle(d: 4.5 mm, center: [-28 mm, -371 mm]) }
+  screw_holes = cut(hole_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

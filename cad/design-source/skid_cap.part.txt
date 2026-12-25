@@ -1,0 +1,12 @@
+partdown 3
+part "Skid end cap" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#e8702a"
+  bought
+  designation "Essentra 1251358 round ferrule, 25 mm"
+  sketch cap_plan on xy(-22 mm) { cap = circle(d: 31 mm) }
+  cap = extrude(cap_plan, 26 mm)
+  cap_rim = fillet(edges(cap.top, cap.sides), 5 mm)
+  bore = hole(cap.bottom, at: [0, 0], d: 25 mm, depth: 22 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

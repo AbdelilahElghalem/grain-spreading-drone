@@ -1,0 +1,40 @@
+partdown 3
+part "Filler cap" {
+  material "ASA" (density: 1070 kg/m3, modulus: 2.2 GPa, yield: 40 MPa)
+  color "#e4dc3a"
+  made by injection_mold
+  or made by print(process: "SLS") then coat, material "PA12"
+  param grip_d = 122 mm in 118..124 mm "Grip diameter"
+  param pitch = 8 mm in 6..8 mm "Thread pitch"
+  param start = 230 deg in 0..360 deg "Where the thread starts"
+  // Drum with 20 shallow hand grips, like a big bottle cap
+  sketch drum_plan on xy(13.5 mm) { drum = circle(d: grip_d) - spin(circle(d: 30 mm, center: [grip_d / 2 + 13.2 mm, 0]), count: 20) }
+  drum = extrude(drum_plan, 27.5 mm)
+  soft_top = fillet(edges(drum.end, drum.sides), 1.2 mm)
+  // Smooth band in which the strap's ring turns
+  sketch band_plan on xy(9.5 mm) { band = circle(d: 116.5 mm) }
+  band = extrude(band_plan, 5 mm)
+  // Bottom rim with small one-way teeth: the click tongue lets it tighten, but not come loose
+  let r = formula(d, a, is: [d * cos(a), d * sin(a)])
+  sketch teeth_plan on xy(5.5 mm) { rim = circle(d: 122 mm) + spin(polygon([[55 mm, 0], [60.9 mm, 0], r(62.7 mm, 9.99 deg), r(55 mm, 9.99 deg)]), count: 36) }
+  teeth = extrude(teeth_plan, 4 mm)
+  // Room for the neck, with the matching thread
+  bore = hole(teeth.start, at: [0, 0], d: 103 mm, depth: 30.5 mm)
+  mouth = chamfer(edges(bore.wall, teeth.start), 1.5 mm)
+  turns = thread(bore.wall, pitch: pitch, depth: 2.5 mm, root: 3.5 mm, from: teeth.start)
+  // Relief above the thread, so the neck's top crest runs free
+  sketch relief_plan on xy(36 mm) { relief = circle(d: 108.4 mm) }
+  relief = cut(relief_plan, depth: 8 mm)
+  // Rings on top, sunk so the cap can lie face down
+  sketch ring_plan on drum.end { rings = (circle(d: 100 mm) - circle(d: 96 mm)) + (circle(d: 46 mm) - circle(d: 42 mm)) }
+  rings = cut(ring_plan, depth: 0.8 mm)
+  // Flat pad for the magnet that tells the switch the cap is tight
+  let side = start + 160 deg
+  frame pad_face = place(origin: [63 mm * cos(side), 63 mm * sin(side), 26.5 mm], z: [cos(side), sin(side), 0], x: [-sin(side), cos(side), 0])
+  sketch pad_plan on pad_face { pad = rect(32 mm, 23 mm, corner: 2 mm) }
+  pad = extrude(pad_plan, 7.5 mm, down: true)
+  sketch pad_tap_plan on pad_face { pad_taps = circle(d: 3 mm, center: [9.5 mm, -5 mm]) + circle(d: 3 mm, center: [-9.5 mm, -5 mm]) }
+  pad_taps = cut(pad_tap_plan, depth: 6.5 mm)
+  // why: turned so its thread meets the neck's thread when the cap is tight
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(start), sin(start), 0])
+}

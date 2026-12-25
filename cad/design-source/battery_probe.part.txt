@@ -1,0 +1,14 @@
+partdown 3
+part "Battery temperature probe" {
+  material "304 stainless"
+  color "#c3c8cc"
+  bought
+  designation "Adafruit 381, DS18B20, 6 x 30 mm steel probe"
+  // Steel tube that touches the underside of the battery
+  sketch tube_plan on yz(-15 mm) { tube = circle(d: 6 mm) }
+  tube = extrude(tube_plan, 30 mm)
+  soft_tip = fillet(edges(tube.start, tube.sides), 1.5 mm)
+  sketch cable_plan on yz(14 mm) { cable = circle(d: 4 mm) }
+  cable = extrude(cable_plan, 11 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

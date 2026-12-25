@@ -1,0 +1,55 @@
+partdown 3
+part "Radar housing" {
+  material "PA12"
+  color "#e8702a"
+  made by print(process: "SLS") then coat
+  or made by injection_mold, material "ASA" (density: 1070 kg/m3)
+  // why: the user wants the radar in a slim, rounded housing that follows the slope of the tank's closed end
+  let slope = (281 mm - 66 mm) / (352 mm - 42 mm)
+  let on_slope = formula(y, is: -281.4 mm + (-y - 42 mm) * slope)
+  param width = 164 mm in 162..170 mm "Width"
+  // Side outline: two edges lie on the tank, the rest sweeps down to a flat underside
+  sketch side_view on yz {
+    outline = path([-160.3 mm, -150 mm], line([-160.3 mm, on_slope(-160.3 mm)]), line([-96 mm, on_slope(-96 mm)]), line([-98 mm, -262 mm]), line([-172 mm, -262 mm]), arc([-190 mm, -244 mm], radius: 18 mm, way: cw), arc([-170 mm, -150 mm], radius: 230.9 mm, way: cw))
+  }
+  body = extrude(side_view, width, both: true)
+  // Rounded shoulders, seen from the front
+  sketch front_view on xz { shape = rect(width, 130 mm, center: [0, -197 mm], corner: [8 mm, 8 mm, 44 mm, 44 mm]) }
+  shoulders = cut(front_view, outside: true)
+  soft_edges = fillet(edges(body.side(seg[4]) + body.side(seg[5]), body.start + body.end + shoulders, convex), 7 mm)
+  soft_top = fillet(edges(body.side(seg[5]), body.side(seg[6])), 3 mm)
+  hollow = shell(open: body.side(seg[0]) + body.side(seg[1]), wall: 2.5 mm)
+  // Shelf that the radar hangs from
+  sketch shelf_plan on xy(-243 mm) { shelf = rect(160.5 mm, 82 mm, center: [0, -147.5 mm], corner: [10 mm, 10 mm, 2 mm, 2 mm]) }
+  shelf = extrude(shelf_plan, 5 mm)
+  // Radar goes in from below and looks straight down through this opening
+  sketch window_plan on xy(-243 mm) { window = rect(109 mm, 72 mm, center: [0, -141 mm], corner: 7 mm) + rect(132.5 mm, 16 mm, center: [0, -113.5 mm], corner: 7 mm) + rect(132.5 mm, 16 mm, center: [0, -168.5 mm], corner: 7 mm) + rect(20 mm, 10 mm, center: [-62 mm, -141 mm]) }
+  window = cut(window_plan, depth: 40 mm)
+  sketch radar_screw_plan on xy(-236 mm) { radar_screw_holes = repeat(circle(d: 3 mm), at: [[58.45 mm, -113.5 mm], [58.45 mm, -168.5 mm], [-58.45 mm, -113.5 mm], [-58.45 mm, -168.5 mm]]) + circle(d: 11 mm, center: [-72 mm, -140 mm]) }
+  radar_screw_holes = cut(radar_screw_plan, depth: 8 mm)
+  // Two screws from below reach the posts on the tank
+  sketch sleeve_plan on xy(-262 mm) { sleeves = circle(d: 11 mm, center: [64 mm, -141 mm]) + circle(d: 11 mm, center: [-64 mm, -153 mm]) }
+  sleeves = extrude(sleeve_plan, 8.8 mm)
+  sketch post_plan on xy(-213.2 mm) { post_room = circle(d: 9.6 mm, center: [64 mm, -141 mm]) + circle(d: 9.6 mm, center: [-64 mm, -153 mm]) }
+  post_room = cut(post_plan, depth: 40 mm)
+  sketch mount_plan on xy { mounts = circle(d: 4.4 mm, center: [64 mm, -141 mm]) + circle(d: 4.4 mm, center: [-64 mm, -153 mm]) }
+  mounts = cut(mount_plan)
+  sketch head_plan on xy(-258 mm) { heads = circle(d: 8.4 mm, center: [64 mm, -141 mm]) + circle(d: 8.4 mm, center: [-64 mm, -153 mm]) }
+  heads = cut(head_plan, depth: 10 mm)
+  // Tongues that slip up behind the tank's hooks
+  sketch tongue_plan on xy(-156 mm) { tongues = rect(24 mm, 2.4 mm, center: [34 mm, -161.6 mm]) + rect(24 mm, 2.4 mm, center: [-34 mm, -161.6 mm]) }
+  tongues = extrude(tongue_plan, 11 mm)
+  // Cable leaves at the top, straight up to the hub plate
+  sketch cable_plan on xy(-140 mm) { cable = circle(d: 7 mm, center: [0, -164.6 mm]) }
+  cable = cut(cable_plan, depth: 16 mm)
+  // Flat seat on the nose for the obstacle radar, which looks straight ahead
+  frame nose = place(origin: [0, -194 mm, -203 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch seat_plan on nose { seat = rect(104 mm, 61 mm, corner: 5 mm) - rect(94 mm, 51 mm, corner: 3 mm) + repeat(circle(d: 9 mm), at: [[45.5 mm, 21.5 mm], [45.5 mm, -21.5 mm], [-45.5 mm, 21.5 mm], [-45.5 mm, -21.5 mm]]) }
+  seat = extrude(seat_plan, 17 mm, down: true)
+  sketch nose_tap_plan on nose { nose_taps = repeat(circle(d: 3 mm), at: [[45.5 mm, 21.5 mm], [45.5 mm, -21.5 mm], [-45.5 mm, 21.5 mm], [-45.5 mm, -21.5 mm]]) }
+  nose_taps = cut(nose_tap_plan, depth: 9 mm)
+  // The radar's cable goes in here and leaves at the top with the other one
+  sketch nose_cable_plan on nose { nose_cable = circle(d: 8.5 mm, center: [66 mm, 0]) }
+  nose_cable = cut(nose_cable_plan, depth: 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

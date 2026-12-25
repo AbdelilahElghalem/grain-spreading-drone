@@ -1,0 +1,22 @@
+partdown 3
+part "Folding propeller blade" {
+  material "Carbon fiber" (density: 1600 kg/m3)
+  color "#1f2224"
+  mass 55 g
+  bought
+  designation "Hobbywing MFP 30x11S folding blade"
+  // rough: chord and thickness are typical of a 30 x 11 blade, not measured
+  param tip_r = 381 mm in 300..400 mm "Propeller radius"
+  param pitch = 279 mm in 200..330 mm "Pitch"
+  let chord = formula(v, is: 34 + 183 * v - 357 * v * v + 160 * v * v * v)
+  let thin = formula(v, is: (0.22 - 0.13 * v))
+  let lean = formula(r, is: atan(pitch / (2 * pi * (r + 60 mm))))
+  let foil = [[0.7 mm, 0], [0.7 mm, 0], [0.35 mm, -0.42 mm], [0, -0.62 mm], [-0.2 mm, -0.5 mm], [-0.3 mm, 0], [-0.2 mm, 0.28 mm], [0, 0.38 mm], [0.35 mm, 0.2 mm], [0.7 mm, 0]]
+  let sections = plot(v, from: 0, to: 1, count: 12, at: placed(scaled(foil, by: [chord(v), chord(v) * thin(v)]), on: place(origin: [18 mm + (tip_r - 56 mm) * v, 0, 0], z: [1, 0, 0], x: [0, -cos(lean(56 mm + (tip_r - 56 mm) * v)), -sin(lean(56 mm + (tip_r - 56 mm) * v))])))
+  blade = sew([sections])
+  // Round root that folds on the hub pin
+  sketch root_plan on xy(-5 mm) { root = circle(d: 28 mm) + rect(24 mm, 20 mm, center: [12 mm, 0]) }
+  root = extrude(root_plan, 10 mm)
+  pin_hole = hole(root.top, at: [0, 0], d: 8.2 mm)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

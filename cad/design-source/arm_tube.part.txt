@@ -1,0 +1,15 @@
+partdown 3
+part "Arm tube" {
+  material "Carbon fiber" (density: 1600 kg/m3, modulus: 70 GPa, yield: 300 MPa)
+  color "#24272a"
+  made by layup then saw
+  or made by "pultrusion" then saw
+  designation "Enhanced Composites CFRW-POD40ID35L250, 40 x 35 mm, cut to {length:mm}"
+  param od = 40 mm in 30..50 mm "Outside diameter"
+  param wall = 2.5 mm in 1..4 mm "Wall"
+  param length = 1050 mm in 800..1300 mm "Length"
+  // Tube along x, hollow for the motor cables
+  sketch ring_plan on yz { ring = circle(d: od) - circle(d: od - 2 * wall) }
+  tube_body = extrude(ring_plan, length)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
