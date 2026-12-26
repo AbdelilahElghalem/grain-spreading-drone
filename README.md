@@ -52,7 +52,17 @@ Drag to look around, click the progress bars to jump, and press space to pause.
 | Support beam | full tank, 3 g landing | 3.94 |
 | Grain tank | 10 kg at the back, 3 g landing | 4.76 |
 
+**Arm**, one motor at full power
+
 ![Stress in an arm at full motor power](images/strength-arm.jpg)
+
+**Support beam**, full tank and a 3 g landing
+
+![Stress in a support beam under the full tank in a 3 g landing](images/strength-beam.jpg)
+
+**Grain tank**, 10 kg at the back and a 3 g landing
+
+![Stress in the grain tank with 10 kg at the back in a 3 g landing](images/strength-tank.jpg)
 
 | Air | Result |
 |---|---|
